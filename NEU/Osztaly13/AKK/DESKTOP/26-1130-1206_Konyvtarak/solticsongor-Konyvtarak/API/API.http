@@ -1,0 +1,14 @@
+@API_HostAddress = http://localhost:5199
+
+GET {{API_HostAddress}}/api/konyvtar
+
+###
+
+GET {{API_HostAddress}}/api/konyvtar/1
+
+###
+
+POST {{API_HostAddress}}/api/konyvtar
+Content-Type: application/json
+
+{ "id": 1353, "konyvtarNev": "Vörösmarty Mihály Könyvtár", "irsz": 8000, "telepulesNev": "Székesfehérvár", "megyeNev": "Fejér" }
