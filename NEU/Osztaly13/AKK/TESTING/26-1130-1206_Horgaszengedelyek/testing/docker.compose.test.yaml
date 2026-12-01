@@ -1,10 +1,9 @@
-version: "3.8"
 services:
   mysql-test:
-    image: mysql:8.0
+    image: mysql:9.7.1
     environment:
       MYSQL_ROOT_PASSWORD: rootpass
-      MYSQL_DATABASE: app_test
+      MYSQL_DATABASE: horgaszat
       MYSQL_USER: testuser
       MYSQL_PASSWORD: testpass
     ports:
@@ -12,9 +11,12 @@ services:
     tmpfs:
       - /var/lib/mysql
     volumes:
-      - ./docker/mysql/init:/docker-entrypoint-initdb.d
+      - ../database/tables.sql:/docker-entrypoint-initdb.d/1-tables.sql
+      - ../database/users.sql:/docker-entrypoint-initdb.d/2-users.sql
+      - ../database/elbiralas.sql:/docker-entrypoint-initdb.d/3-elbiralas.sql
+      - ./tests.sql:/tests.sql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpass"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-prootpass"]
       interval: 5s
       timeout: 3s
       retries: 12
