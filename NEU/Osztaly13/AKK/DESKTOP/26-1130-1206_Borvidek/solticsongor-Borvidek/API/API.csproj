@@ -7,12 +7,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Properties\Controllers\" />
+    <ProjectReference Include="..\BorvidekLib\BorvidekLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="borvidek.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>

@@ -1,6 +1,14 @@
 @API_HostAddress = http://localhost:5198
 
-GET {{API_HostAddress}}/weatherforecast/
-Accept: application/json
+GET {{API_HostAddress}}/api/regions
 
 ###
+
+GET {{API_HostAddress}}/api/regions/1
+
+###
+
+POST {{API_HostAddress}}/api/regions
+Content-Type: application/json
+
+{ "id": 22, "nev": "Szekszárdi borvidék", "borregio": "Pannon borrégió", "teljes": 6000, "elsoOsztalyu": null, "termo": 2600 }

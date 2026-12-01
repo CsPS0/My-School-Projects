@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="API/API.csproj" />
+  <Project Path="BorvidekLib/BorvidekLib.csproj" />
+  <Project Path="Console/Console.csproj" />
+  <Project Path="GUI/GUI.csproj" />
 </Solution>
