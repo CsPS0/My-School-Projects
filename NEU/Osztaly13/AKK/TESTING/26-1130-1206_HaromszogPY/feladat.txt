@@ -1,0 +1,1 @@
+Készíts TDD elvek szerint Python-ban logikai metódust, ami visszaadja, hogy a 3 paraméter alapján megszerkeszthető (megrajzolható)-e a háromszög.

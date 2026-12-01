@@ -1,0 +1,3 @@
+Készíts TDD elvek szerint PHP-ban logikai metódust, ami visszaadja, hogy a 3 paraméter alapján megszerkeszthető (megrajzolható)-e a háromszög.
+
+(Akkor szerkeszthető meg, ha bármelyik 2 oldalának összege nagyobb, mint a 3. oldal.)
