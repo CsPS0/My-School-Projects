@@ -65,7 +65,7 @@ Sorrend: adatbázis → táblák → nézetek → felhasználók → jogok. Mind
 | írni, olvasni, plusz módosítani | `SELECT, INSERT, UPDATE` |
 | adatbázist vagy táblát létrehozni | `CREATE` |
 | tábla szerkezetét módosítani (`ALTER TABLE`) | `ALTER, CREATE, INSERT` |
-| táblát átnevezni | régi tábla: `ALTER, DROP`, új tábla: `CREATE, INSERT` |
+| táblát átnevezni | régi tábla: `ALTER, DROP`, új tábla: `ALTER, CREATE, INSERT` |
 | adatbázist, táblát vagy nézetet törölni, táblát kiüríteni (`TRUNCATE`) | `DROP` |
 | indexet létrehozni vagy törölni | `INDEX` |
 | idegen kulcsot létrehozni | `REFERENCES` a hivatkozott (szülő) táblára, és az `ALTER TABLE` vagy `CREATE TABLE` jogai |
@@ -112,6 +112,7 @@ Sorrend: adatbázis → táblák → nézetek → felhasználók → jogok. Mind
 | Mentés, napló, titkosítás | `BACKUP_ADMIN`, `CLONE_ADMIN`, `BINLOG_ADMIN`, `BINLOG_ENCRYPTION_ADMIN`, `ENCRYPTION_KEY_ADMIN`, `TABLE_ENCRYPTION_ADMIN`, `INNODB_REDO_LOG_ARCHIVE`, `INNODB_REDO_LOG_ENABLE`, `TELEMETRY_LOG_ADMIN` |
 | Replikáció | `REPLICATION_APPLIER`, `REPLICATION_SLAVE_ADMIN`, `GROUP_REPLICATION_ADMIN`, `GROUP_REPLICATION_STREAM`, `TRANSACTION_GTID_TAG` |
 | Bővítmények, NDB | `AUDIT_ADMIN`, `AUDIT_ABORT_EXEMPT`, `FIREWALL_ADMIN`, `FIREWALL_EXEMPT`, `FIREWALL_USER`, `MASKING_DICTIONARIES_ADMIN`, `VERSION_TOKEN_ADMIN`, `NDB_STORED_USER` |
+| Csak az újabb, 9.x verziókban | `CREATE_SPATIAL_REFERENCE_SYSTEM`, `EXPORT_QUERY_RESULTS` (csak HeatWave), `MANAGE_DATA_MASKING_POLICY`, `OPTION_TRACKER_OBSERVER`, `OPTION_TRACKER_UPDATER` |
 
 - **Egy oszlopra** csak `SELECT`, `INSERT`, `UPDATE` és `REFERENCES` adható: `GRANT SELECT (marka), UPDATE (ar_naponta) ON autokolcsonzo.autok TO 'anna'@'%';`.
 - **Csak `adatbazis.*` vagy `*.*` után** adható, egy táblára nem: `CREATE ROUTINE`, `EVENT`, `CREATE TEMPORARY TABLES`, `LOCK TABLES`. Az `ALTER ROUTINE` és az `EXECUTE` egy eljárásra is adható: `GRANT EXECUTE ON PROCEDURE adatbazis.eljaras TO 'anna'@'%';`.
