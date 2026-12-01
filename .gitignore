@@ -6,6 +6,8 @@ out/
 !**/jsonserver/bin/
 [Oo]bj/
 vendor/
+__pycache__/
+.phpunit.result.cache
 [Pp]ackages/
 .next/
 
