@@ -1,0 +1,655 @@
+openapi: "3.0.1"
+info:
+  title: Teas API
+  description: |
+    A példák a http://backend.vm1.test címen keresztül végrehajtott valós API-hívások eredményei.
+
+    A teákat a `TeaResource`, a márkákat a `BrandResource` írja le. A `price` mező a válaszban
+    ***stringként*** érkezik (például `"579"`), a `format` pedig lehet `null` is (lásd a 8-as azonosítójú teát).
+
+    A POST és PUT kérések a migráció alapján kerülnek validálásra: a kötelező mezők `required`,
+    a szöveges mezők maximális hossza `maxLength`, a `format` pedig nullable, ezért nem kötelező.
+  version: 1.0.0
+
+servers:
+  - url: http://backend.vm1.test
+    description: VM1 backend
+
+tags:
+  - name: Teas
+  - name: Brands
+
+paths:
+  /api/teas:
+    get:
+      tags: [Teas]
+      operationId: teas.index
+      summary: Teák listájának lekérése
+      description: |
+        Az összes tea adatát visszaadja `TeaResource` tömbként.
+        A `format` query paraméterrel szűrhető a lista.
+      parameters:
+        - name: format
+          in: query
+          required: false
+          description: Csak az adott formátumú teák visszaadása. Ismeretlen érték esetén üres lista érkezik.
+          schema:
+            type: string
+            enum: ['tea bag', 'bottle', 'can']
+          example: bottle
+      responses:
+        '200':
+          description: Teák listája
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TeaResource'
+              example: {"data":[{"id":1,"brand_id":1,"name":"Lipton natúr zöld tea 25 filter","range":"green","format":"tea bag","qty":25,"unit":"db","price":"579"},{"id":2,"brand_id":1,"name":"Lipton menta ízesítésű zöld tea 25 filter","range":"green","format":"tea bag","qty":25,"unit":"db","price":"579"},{"id":3,"brand_id":1,"name":"Lipton Earl Grey Classic bergamott ízesítésű fekete tea 50 filter","range":"black","format":"tea bag","qty":50,"unit":"db","price":"949"},{"id":4,"brand_id":1,"name":"Lipton Yellow Label ízesített fekete tea 25 filter 50 g","range":"black","format":"tea bag","qty":25,"unit":"db","price":"579"},{"id":5,"brand_id":1,"name":"Lipton Yellow Label ízesített fekete tea 50 filter 100 g","range":"black","format":"tea bag","qty":50,"unit":"db","price":"949"},{"id":6,"brand_id":1,"name":"Lipton Special Collection English Breakfast fekete tea 25 filter","range":"black","format":"tea bag","qty":25,"unit":"db","price":"579"},{"id":7,"brand_id":1,"name":"Lipton Ice Tea citromízű szénsavmentes üdítőital cukorral és édesítőszerrel 500 ml","range":"black","format":"bottle","qty":500,"unit":"ml","price":"269"},{"id":8,"brand_id":1,"name":"Lipton Green Ice Tea szénsavmentes üdítőital cukorral és édesítőszerrel 500 ml","range":"green","format":null,"qty":500,"unit":"ml","price":"269"},{"id":9,"brand_id":1,"name":"Lipton Green Ice Tea szénsavmentes üdítőital cukorral és édesítőszerrel 1,5 l","range":"green","format":"bottle","qty":1500,"unit":"ml","price":"349"},{"id":10,"brand_id":1,"name":"Lipton Cherry Love cseresznye és eper ízű gyümölcstea 20 filter","range":"fruit","format":"tea bag","qty":20,"unit":"db","price":"659"},{"id":11,"brand_id":1,"name":"Lipton Ice Tea citromízű szénsavmentes üdítőital cukorral és édesítőszerrel 330 ml","range":"black","format":"can","qty":330,"unit":"ml","price":"219"},{"id":12,"brand_id":1,"name":"Lipton Ice Tea őszibarack ízű szénsavmentes üdítőital cukorral és édesítőszerrel 330 ml","range":"black","format":"can","qty":330,"unit":"ml","price":"219"},{"id":13,"brand_id":1,"name":"Lipton Green Ice Tea szénsavmentes üdítőital cukorral és édesítőszerrel 330 ml","range":"black","format":"can","qty":330,"unit":"ml","price":"219"},{"id":14,"brand_id":1,"name":"Lipton Intense Black fekete tea 25 filter","range":"black","format":"tea bag","qty":25,"unit":"db","price":"579"}]}
+    post:
+      tags: [Teas]
+      operationId: teas.store
+      summary: Új tea létrehozása
+      description: |
+        A JSON-ként kapott `TeaPayload` validálása, tárolása,
+        majd az új rekord `TeaResource`ként történő visszaadása.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeaPayload'
+            example:
+              brand_id: 1
+              name: "Lipton natúr zöld tea 25 filter"
+              range: "green"
+              format: "tea bag"
+              qty: 25
+              unit: "db"
+              price: "579"
+      responses:
+        '201':
+          description: Tea létrehozva
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/TeaResource'
+              example:
+                data:
+                  id: 1
+                  brand_id: 1
+                  name: "Lipton natúr zöld tea 25 filter"
+                  range: "green"
+                  format: "tea bag"
+                  qty: 25
+                  unit: "db"
+                  price: "579"
+        '422':
+          description: Érvénytelen adatok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              example:
+                message: "The brand id field is required. (and 5 more errors)"
+                errors:
+                  brand_id:
+                    - "The brand id field is required."
+                  name:
+                    - "The name field is required."
+                  range:
+                    - "The range field is required."
+                  qty:
+                    - "The qty field is required."
+                  unit:
+                    - "The unit field is required."
+                  price:
+                    - "The price field is required."
+
+  /api/teas/maxprice:
+    get:
+      tags: [Teas]
+      operationId: teas.maxprice
+      summary: A legmagasabb teaár lekérése
+      description: |
+        A teák `price` mezőjének maximumát adja vissza a `data` kulcs alatt.
+        A valós válaszban az érték stringként jelenik meg: `{"data":"949"}`.
+      responses:
+        '200':
+          description: A legmagasabb ár
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: string
+                    description: A legnagyobb price érték stringként
+              example:
+                data: "949"
+
+  /api/teas/{tea}:
+    parameters:
+      - name: tea
+        in: path
+        required: true
+        description: A tea azonosítója, csak szám lehet.
+        schema:
+          type: integer
+          minimum: 1
+        example: 3
+    get:
+      tags: [Teas]
+      operationId: teas.show
+      summary: Egy adott tea lekérése
+      description: A megadott azonosítójú teát `TeaResource`ként adja vissza.
+      responses:
+        '200':
+          description: Egy adott tea
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/TeaResource'
+              example:
+                data:
+                  id: 3
+                  brand_id: 1
+                  name: "Lipton Earl Grey Classic bergamott ízesítésű fekete tea 50 filter"
+                  range: "black"
+                  format: "tea bag"
+                  qty: 50
+                  unit: "db"
+                  price: "949"
+        '404':
+          description: Nem található a keresett tea
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: "No query results for model [App\\Models\\Tea] 999"
+    put:
+      tags: [Teas]
+      operationId: teas.update
+      summary: Egy adott tea frissítése
+      description: |
+        A JSON-ként kapott `TeaPayload` validálása, teljes csere,
+        majd a módosított rekord `TeaResource`ként történő visszaadása.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeaPayload'
+            example:
+              brand_id: 1
+              name: "Lipton Earl Grey Classic bergamott ízesítésű fekete tea 50 filter"
+              range: "black"
+              format: "tea bag"
+              qty: 50
+              unit: "db"
+              price: "949"
+      responses:
+        '200':
+          description: Tea frissítve
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/TeaResource'
+              example:
+                data:
+                  id: 3
+                  brand_id: 1
+                  name: "Lipton Earl Grey Classic bergamott ízesítésű fekete tea 50 filter"
+                  range: "black"
+                  format: "tea bag"
+                  qty: 50
+                  unit: "db"
+                  price: "949"
+        '404':
+          description: Nem található a keresett tea
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: "No query results for model [App\\Models\\Tea] 999"
+        '422':
+          description: Érvénytelen adatok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              example:
+                message: "The brand id field is required. (and 5 more errors)"
+                errors:
+                  brand_id:
+                    - "The brand id field is required."
+                  name:
+                    - "The name field is required."
+                  range:
+                    - "The range field is required."
+                  qty:
+                    - "The qty field is required."
+                  unit:
+                    - "The unit field is required."
+                  price:
+                    - "The price field is required."
+    delete:
+      tags: [Teas]
+      operationId: teas.destroy
+      summary: Egy adott tea törlése
+      description: A megadott azonosítójú tea törlése.
+      responses:
+        '204':
+          description: Tea törölve
+        '404':
+          description: Nem található a keresett tea
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: "No query results for model [App\\Models\\Tea] 999"
+        '500':
+          description: Szerver hiba
+
+  /api/brand:
+    get:
+      tags: [Brands]
+      operationId: brands.index
+      summary: Márkák listájának lekérése
+      description: A márkák adatait `BrandResource` tömbként adja vissza.
+      responses:
+        '200':
+          description: Márkák listája
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/BrandResource'
+              example:
+                data:
+                  - id: 1
+                    name: "Lipton"
+                    slug: "lipton"
+                    image: "lipton.png"
+                    since: 1890
+                    country: "Egyesült Királyság"
+                  - id: 2
+                    name: "Tetley"
+                    slug: "tetley"
+                    image: "tetley.png"
+                    since: 1837
+                    country: "Egyesült Királyság"
+                  - id: 3
+                    name: "Twinings"
+                    slug: "twinings"
+                    image: "twinings.png"
+                    since: 1706
+                    country: "Egyesült Királyság"
+                  - id: 4
+                    name: "Dilmah"
+                    slug: "dolman"
+                    image: "dilmah.jpg"
+                    since: 1988
+                    country: "Sri Lanka"
+                  - id: 5
+                    name: "Teekanne"
+                    slug: "teekanne"
+                    image: "teekanne.svg"
+                    since: 1882
+                    country: "Németország"
+                  - id: 6
+                    name: "Lancashire Tea"
+                    slug: "lancashire-tea"
+                    image: "lancashire-tea.png"
+                    since: 2005
+                    country: "Egyesült Királyság"
+                  - id: 7
+                    name: "Barry's Tea"
+                    slug: "barrys-tea"
+                    image: "barrys-tea.png"
+                    since: 1901
+                    country: "Írország"
+    post:
+      tags: [Brands]
+      operationId: brands.store
+      summary: Új márka létrehozása
+      description: |
+        A JSON-ként kapott `BrandPayload` validálása, tárolása,
+        majd az új rekord `BrandResource`ként történő visszaadása.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrandPayload'
+            example:
+              name: "Barry's Tea"
+              slug: "barrys-tea"
+              image: "barrys-tea.png"
+              since: 1901
+              country: "Írország"
+      responses:
+        '201':
+          description: Márka létrehozva
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/BrandResource'
+              example:
+                data:
+                  id: 7
+                  name: "Barry's Tea"
+                  slug: "barrys-tea"
+                  image: "barrys-tea.png"
+                  since: 1901
+                  country: "Írország"
+        '422':
+          description: Érvénytelen adatok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              example:
+                message: "The name field is required. (and 4 more errors)"
+                errors:
+                  name:
+                    - "The name field is required."
+                  slug:
+                    - "The slug field is required."
+                  image:
+                    - "The image field is required."
+                  since:
+                    - "The since field is required."
+                  country:
+                    - "The country field is required."
+
+  /api/brand/{brand}:
+    parameters:
+      - name: brand
+        in: path
+        required: true
+        description: A márka azonosítója, csak szám lehet.
+        schema:
+          type: integer
+          minimum: 1
+        example: 2
+    get:
+      tags: [Brands]
+      operationId: brands.show
+      summary: Egy adott márka lekérése
+      description: A megadott azonosítójú márkát `BrandResource`ként adja vissza.
+      responses:
+        '200':
+          description: Egy adott márka
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/BrandResource'
+              example:
+                data:
+                  id: 2
+                  name: "Tetley"
+                  slug: "tetley"
+                  image: "tetley.png"
+                  since: 1837
+                  country: "Egyesült Királyság"
+        '404':
+          description: Nem található a keresett márka
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: "No query results for model [App\\Models\\Brand] 999"
+    put:
+      tags: [Brands]
+      operationId: brands.update
+      summary: Egy adott márka frissítése
+      description: |
+        A JSON-ként kapott `BrandPayload` validálása, teljes csere,
+        majd a módosított rekord `BrandResource`ként történő visszaadása.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrandPayload'
+            example:
+              name: "Teekanne"
+              slug: "teekanne"
+              image: "teekanne.svg"
+              since: 1882
+              country: "Németország"
+      responses:
+        '200':
+          description: Márka frissítve
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/BrandResource'
+              example:
+                data:
+                  id: 5
+                  name: "Teekanne"
+                  slug: "teekanne"
+                  image: "teekanne.svg"
+                  since: 1882
+                  country: "Németország"
+        '404':
+          description: Nem található a keresett márka
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: "No query results for model [App\\Models\\Brand] 999"
+        '422':
+          description: Érvénytelen adatok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              example:
+                message: "The name field is required. (and 4 more errors)"
+                errors:
+                  name:
+                    - "The name field is required."
+                  slug:
+                    - "The slug field is required."
+                  image:
+                    - "The image field is required."
+                  since:
+                    - "The since field is required."
+                  country:
+                    - "The country field is required."
+    delete:
+      tags: [Brands]
+      operationId: brands.destroy
+      summary: Egy adott márka törlése
+      description: A megadott azonosítójú márka törlése.
+      responses:
+        '204':
+          description: Márka törölve
+        '404':
+          description: Nem található a keresett márka
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: "No query results for model [App\\Models\\Brand] 999"
+        '500':
+          description: Szerver hiba
+
+components:
+  schemas:
+    TeaPayload:
+      type: object
+      required: [brand_id, name, range, qty, unit, price]
+      properties:
+        brand_id:
+          type: integer
+          minimum: 1
+          description: A tea márkájának azonosítója
+        name:
+          type: string
+          maxLength: 87
+          description: A tea neve
+        range:
+          type: string
+          maxLength: 5
+          description: A tea típusa (green, black, fruit)
+        format:
+          type: string
+          maxLength: 7
+          nullable: true
+          description: A tea formátuma (tea bag, bottle, can) vagy null
+        qty:
+          type: integer
+          minimum: 1
+          description: A tea mennyisége
+        unit:
+          type: string
+          maxLength: 4
+          description: A mennyiség egysége (db, ml)
+        price:
+          type: string
+          maxLength: 5
+          description: A tea ára, stringként
+    TeaResource:
+      type: object
+      required: [id, brand_id, name, range, format, qty, unit, price]
+      properties:
+        id:
+          type: integer
+          description: A tea azonosítója
+        brand_id:
+          type: integer
+          description: A tea márkájának azonosítója
+        name:
+          type: string
+          maxLength: 87
+          description: A tea neve
+        range:
+          type: string
+          maxLength: 5
+          description: A tea típusa (green, black, fruit)
+        format:
+          type: string
+          maxLength: 7
+          nullable: true
+          description: A tea formátuma (tea bag, bottle, can) vagy null
+        qty:
+          type: integer
+          description: A tea mennyisége
+        unit:
+          type: string
+          maxLength: 4
+          description: A mennyiség egysége (db, ml)
+        price:
+          type: string
+          maxLength: 5
+          description: A tea ára stringként
+    BrandPayload:
+      type: object
+      required: [name, slug, image, since, country]
+      properties:
+        name:
+          type: string
+          maxLength: 80
+          description: A márka neve
+        slug:
+          type: string
+          maxLength: 80
+          description: A márka URL-barát neve
+        image:
+          type: string
+          maxLength: 255
+          description: A márka képének fájlneve
+        since:
+          type: integer
+          description: A márka alapítási éve
+        country:
+          type: string
+          maxLength: 25
+          description: A márka származási országa
+    BrandResource:
+      type: object
+      required: [id, name, slug, image, since, country]
+      properties:
+        id:
+          type: integer
+          description: A márka azonosítója
+        name:
+          type: string
+          maxLength: 80
+          description: A márka neve
+        slug:
+          type: string
+          maxLength: 80
+          description: A márka URL-barát neve
+        image:
+          type: string
+          maxLength: 255
+          description: A márka képének fájlneve
+        since:
+          type: integer
+          description: A márka alapítási éve
+        country:
+          type: string
+          maxLength: 25
+          description: A márka származási országa
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+    ValidationError:
+      type: object
+      properties:
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
