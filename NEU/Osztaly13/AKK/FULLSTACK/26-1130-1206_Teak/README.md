@@ -6,12 +6,12 @@ Feladatleírás: `teas-laravel-api-bugfix-feladat.pdf`, források: `sources/`
 
 ## Indítás
 
-Megoldás: `teas-solti-csongor/` (az iskolai `fullstack2627` alapra épül, csak backend)
+Megoldás: `teak-solti-csongor/` (az iskolai `fullstack2627` alapra épül, csak backend)
 
 A VM-ben (Docker kell hozzá):
 
 ```bash
-cd teas-solti-csongor
+cd teak-solti-csongor
 just init --seed
 ```
 
