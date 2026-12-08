@@ -1,0 +1,14 @@
+@API_HostAddress = http://localhost:5197
+
+GET {{API_HostAddress}}/api/zoos
+
+###
+
+GET {{API_HostAddress}}/api/zoos/1
+
+###
+
+POST {{API_HostAddress}}/api/zoos
+Content-Type: application/json
+
+{ "id": 22, "allatkertNev": "Pápai Állatpark", "regio": "Közép-Dunántúl", "teljesTerulet": 8, "allatokSzama": 280, "vedettFajok": 22 }
