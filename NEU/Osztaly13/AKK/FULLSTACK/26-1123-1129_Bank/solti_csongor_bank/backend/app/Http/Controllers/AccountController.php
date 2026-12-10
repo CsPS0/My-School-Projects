@@ -2,67 +2,53 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AccountRequest;
 use App\Http\Resources\AccountResource;
-use App\Http\Requests\StoreAccountRequest;
-use App\Http\Requests\UpdateAccountRequest;
 use App\Models\Account;
+use Illuminate\Database\QueryException;
 
 class AccountController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // owner + sent transactions with their recipient (and its owner) + received transactions with their sender (and its owner)
+    private const RELATIONS = [
+        'client',
+        'sentTransactions.recipientAccount.client',
+        'receivedTransactions.senderAccount.client',
+    ];
+
     public function index()
     {
-        $accounts = Account::query();
-        return AccountResource::collection($accounts);    
+        return AccountResource::collection(Account::with(self::RELATIONS)->get());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function store(AccountRequest $request)
     {
-        //
+        $account = Account::create($request->validated());
+
+        return new AccountResource($account->load(self::RELATIONS));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreAccountRequest $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
     public function show(Account $account)
     {
-        //
+        return new AccountResource($account->load(self::RELATIONS));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Account $account)
+    public function update(AccountRequest $request, Account $account)
     {
-        //
+        $account->update($request->validated());
+
+        return new AccountResource($account->load(self::RELATIONS));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateAccountRequest $request, Account $account)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Account $account)
     {
-        //
+        try {
+            $account->delete();
+        } catch (QueryException $e) {
+            // an account that has transactions can't be deleted (foreign key)
+            return response()->json(['message' => 'Nem sikerült törölni a bankszámlát, mert tartoznak hozzá tranzakciók!'], 500);
+        }
+
+        return response()->noContent();
     }
 }

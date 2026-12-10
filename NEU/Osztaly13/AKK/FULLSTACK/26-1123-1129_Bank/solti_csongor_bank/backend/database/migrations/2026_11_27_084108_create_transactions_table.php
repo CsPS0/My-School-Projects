@@ -10,9 +10,9 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
-            $table->dateTime("transactions_at");
+            $table->dateTime("transaction_at");
             $table->string("note", 255)->nullable()->default(null);
-            $table->decimal("amount");
+            $table->decimal("amount", 15, 2);
             $table->foreignId("sender_account_id")->constrained("accounts", "id");
             $table->foreignId("recipient_account_id")->constrained("accounts", 'id');
         });

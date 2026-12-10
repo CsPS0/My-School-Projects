@@ -10,11 +10,13 @@ class AccountResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "id"=> $this->id,
-            "type" => $this->type,
-            "name" => $this->name,
-            "balance" => $this->balance,
-            "client_id" => $this->client_id
+            'id' => $this->id,
+            'type' => $this->type,
+            'name' => $this->name,
+            'balance' => (float) $this->balance,   // decimal columns come back as strings, Swagger wants a number
+            'client' => new ClientResource($this->whenLoaded('client')),
+            'sent_transactions' => TransactionResource::collection($this->whenLoaded('sentTransactions')),
+            'received_transactions' => TransactionResource::collection($this->whenLoaded('receivedTransactions')),
         ];
     }
 }

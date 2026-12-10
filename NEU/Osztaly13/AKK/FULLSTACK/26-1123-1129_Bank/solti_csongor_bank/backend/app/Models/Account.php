@@ -8,15 +8,20 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Account extends Model
 {
-    public function client(): BelongsTo {
+    protected $fillable = ['type', 'name', 'balance', 'client_id'];
+
+    public function client(): BelongsTo
+    {
         return $this->belongsTo(Client::class);
     }
 
-    public function sentTransaction(): HasMany {
-        return $this->hasMany(Transaction::class, "sender_account_id");
+    public function sentTransactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class, 'sender_account_id');
     }
-    
-    public function receiveTransaction(): HasMany {
-        return $this->hasMany(Transaction::class, "recipient_account_id");
+
+    public function receivedTransactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class, 'recipient_account_id');
     }
 }
