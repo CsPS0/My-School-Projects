@@ -11,10 +11,9 @@ import { Sheet, SheetContent, SheetTrigger } from '@components/ui/sheet'
 const title = import.meta.env.VITE_APP_NAME
 
 const links = [
-  {
-    label: 'Page',
-    to: '#'
-  }
+  { label: 'Home', to: '/' },
+  { label: 'GTA', to: '/games/55' },
+  { label: 'Metro', to: '/games/70' }
 ]
 </script>
 

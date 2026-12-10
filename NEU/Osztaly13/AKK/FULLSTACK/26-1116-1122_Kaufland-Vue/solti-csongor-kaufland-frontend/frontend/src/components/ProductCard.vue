@@ -1,8 +1,9 @@
 <script setup>
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import Price from '@components/Price.vue'
 
-defineProps({
+const props = defineProps({
   product: {
     type: Object,
     required: true
@@ -17,6 +18,10 @@ const categories = {
   sausage: 'Klobása',
   coffee: 'Káva'
 }
+
+const categoryText = computed(() => {
+  return categories[props.product.category] ?? props.product.category
+})
 </script>
 
 <template>
@@ -25,7 +30,7 @@ const categories = {
     <h3 class="font-bold text-xl text-ellipsis wrap-break-word break-all overflow-hidden line-clamp-3 mb-1 grow">
       {{ product.name }}
     </h3>
-    <p class="mb-2">{{ categories[product.category] ?? product.category }}</p>
+    <p class="mb-2">{{ categoryText }}</p>
     <p class="text-lg font-black mb-2">
       <Price :price="product.price" :discount="product.discount" />
     </p>

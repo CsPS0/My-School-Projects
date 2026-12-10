@@ -65,24 +65,24 @@ onMounted(() => {
       <div class="w-[95%] max-w-250 mx-auto">
         <TeaserSection title="Neues von den ÖBB" class="md:grid-cols-6">
           <TeaserCard
-            v-for="item in newFromObbTeasers.slice(0, 2)"
-            :key="item.id"
-            :item="item"
+            v-for="teaser in newFromObbTeasers.slice(0, 2)"
+            :key="teaser.id"
+            :teaser="teaser"
             class="md:col-span-3"
           />
           <TeaserCard
-            v-for="item in newFromObbTeasers.slice(2)"
-            :key="item.id"
-            :item="item"
+            v-for="teaser in newFromObbTeasers.slice(2)"
+            :key="teaser.id"
+            :teaser="teaser"
             class="md:col-span-2"
           />
         </TeaserSection>
 
         <TeaserSection title="Aktuelle Angebote" class="md:grid-cols-3">
           <TeaserCard
-            v-for="item in currentOffersTeasers"
-            :key="item.id"
-            :item="item"
+            v-for="teaser in currentOffersTeasers"
+            :key="teaser.id"
+            :teaser="teaser"
           />
         </TeaserSection>
 

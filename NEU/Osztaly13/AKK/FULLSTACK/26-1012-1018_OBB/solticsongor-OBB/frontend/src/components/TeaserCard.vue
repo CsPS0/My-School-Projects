@@ -2,7 +2,7 @@
 import Card from '@components/Card.vue'
 
 defineProps({
-  item: {
+  teaser: {
     type: Object,
     required: true,
   },
@@ -10,10 +10,10 @@ defineProps({
 </script>
 
 <template>
-  <Card :image="item.image_url" :alt="item.title">
-    <h3 class="text-lg mb-2">{{ item.title }}</h3>
+  <Card :image="teaser.image_url" :alt="teaser.title">
+    <h3 class="text-lg mb-2">{{ teaser.title }}</h3>
     <p class="font-light text-sm text-ellipsis overflow-hidden whitespace-nowrap">
-      {{ item.description }}
+      {{ teaser.description }}
     </p>
   </Card>
 </template>
