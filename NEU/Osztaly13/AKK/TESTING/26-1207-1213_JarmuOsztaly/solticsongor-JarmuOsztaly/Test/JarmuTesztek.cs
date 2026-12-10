@@ -260,4 +260,89 @@ public class JarmuTesztek
 
         Assert.That(szoveg, Is.EqualTo("Kérlek add meg, hogy mennyit szeretnél felrakodni!"), "A lerakodás kérdése nem megfelelő!");
     }
+
+    [TestCase("abc")]
+    [TestCase("0")]
+    [TestCase("-5")]
+    [TestCase("300")]
+    public void Motor_Lassitas_HibasErtek_Figyelmeztetes(string ertek)
+    {
+        Kattint("motor.lassitas()", ertek);
+
+        Assert.That(Felugro(), Is.EqualTo("Hibás vagy üres paramétert adtál meg!"), $"Hibás értéknél ({ertek}) nem jelent meg a figyelmeztetés!");
+        Assert.That(Szoveg("motorJelenlegiSebesseg"), Is.EqualTo("Jelenlegi sebesség: 120 km/h"), "Hibás értéknél nem változhat a sebesség!");
+        Assert.That(Szoveg("motorJelenlegiUzemanyag"), Is.EqualTo("Jelenlegi üzemanyag szint: 70%"), "Hibás értéknél nem változhat az üzemanyag!");
+    }
+
+    [Test]
+    public void Kamion_Lassitas_CsokkentiASebesseget()
+    {
+        Kattint("kamion.lassitas()", "25");
+
+        Assert.That(Szoveg("kamionJelenlegiSebesseg"), Is.EqualTo("Jelenlegi sebesség: 50 km/h"), "A lassítás után nem csökkent megfelelően a sebesség!");
+        Assert.That(Szoveg("kamionJelenlegiUzemanyag"), Is.EqualTo("Jelenlegi üzemanyag szint: 38%"), "A lassítás után nem csökkent megfelelően az üzemanyag!");
+    }
+
+    [Test]
+    public void Kamion_Lassitas_NullaAla_HibaUzenet()
+    {
+        Kattint("kamion.lassitas()", "100");
+
+        Assert.That(Szoveg("kamionHibaUzenet"), Is.EqualTo("A minimum sebesség 0 km/h, nem lehet ennyit lassítani!"), "A 0 km/h alá lassításnál nem jelent meg a hibaüzenet!");
+        Assert.That(Szoveg("kamionJelenlegiSebesseg"), Is.EqualTo("Jelenlegi sebesség: 75 km/h"), "Hibás lassításnál nem változhat a sebesség!");
+        Assert.That(Szoveg("kamionJelenlegiUzemanyag"), Is.EqualTo("Jelenlegi üzemanyag szint: 40%"), "Hibás lassításnál nem változhat az üzemanyag!");
+    }
+
+    [Test]
+    public void Kamion_Lerakodas_MenetKozben_HibaUzenet()
+    {
+        Kattint("kamion.lerakodas()", "2");
+
+        Assert.That(Szoveg("kamionHibaUzenet"), Is.EqualTo("Meg kell állnod (sebességednek 0 km/h-nak lennie), ahhoz hogy felrakodj!"), "Menet közbeni lerakodásnál nem jelent meg a hibaüzenet!");
+        Assert.That(Szoveg("kamionJelenlegiRakomany"), Does.EndWith("3 tonna"), "Menet közben nem változhat a rakomány!");
+    }
+
+    [TestCase("abc")]
+    [TestCase("0")]
+    [TestCase("140")]
+    public void Kamion_Gyorsitas_HibasErtek_Figyelmeztetes(string ertek)
+    {
+        Kattint("kamion.gyorsitas()", ertek);
+
+        Assert.That(Felugro(), Is.EqualTo("Hibás vagy üres paramétert adtál meg!"), $"Hibás értéknél ({ertek}) nem jelent meg a figyelmeztetés!");
+        Assert.That(Szoveg("kamionJelenlegiSebesseg"), Is.EqualTo("Jelenlegi sebesség: 75 km/h"), "Hibás értéknél nem változhat a sebesség!");
+    }
+
+    [TestCase("abc")]
+    [TestCase("0")]
+    [TestCase("140")]
+    public void Kamion_Lassitas_HibasErtek_Figyelmeztetes(string ertek)
+    {
+        Kattint("kamion.lassitas()", ertek);
+
+        Assert.That(Felugro(), Is.EqualTo("Hibás vagy üres paramétert adtál meg!"), $"Hibás értéknél ({ertek}) nem jelent meg a figyelmeztetés!");
+        Assert.That(Szoveg("kamionJelenlegiSebesseg"), Is.EqualTo("Jelenlegi sebesség: 75 km/h"), "Hibás értéknél nem változhat a sebesség!");
+    }
+
+    [TestCase("abc")]
+    [TestCase("0")]
+    [TestCase("12")]
+    public void Kamion_Felrakodas_HibasErtek_Figyelmeztetes(string ertek)
+    {
+        Kattint("kamion.felrakodas()", ertek);
+
+        Assert.That(Felugro(), Is.EqualTo("Hibás vagy üres paramétert adtál meg!"), $"Hibás értéknél ({ertek}) nem jelent meg a figyelmeztetés!");
+        Assert.That(Szoveg("kamionJelenlegiRakomany"), Does.EndWith("3 tonna"), "Hibás értéknél nem változhat a rakomány!");
+    }
+
+    [TestCase("abc")]
+    [TestCase("0")]
+    [TestCase("12")]
+    public void Kamion_Lerakodas_HibasErtek_Figyelmeztetes(string ertek)
+    {
+        Kattint("kamion.lerakodas()", ertek);
+
+        Assert.That(Felugro(), Is.EqualTo("Hibás vagy üres paramétert adtál meg!"), $"Hibás értéknél ({ertek}) nem jelent meg a figyelmeztetés!");
+        Assert.That(Szoveg("kamionJelenlegiRakomany"), Does.EndWith("3 tonna"), "Hibás értéknél nem változhat a rakomány!");
+    }
 }

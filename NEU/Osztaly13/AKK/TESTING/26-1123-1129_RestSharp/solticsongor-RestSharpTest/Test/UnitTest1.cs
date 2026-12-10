@@ -108,4 +108,47 @@ public class Tests
         Assert.That(response.Data!.Id, Is.EqualTo(num));
         Assert.That(response.Data.Title, Is.EqualTo($"Book {num}"));
     }
+
+    [Test]
+    public void PostTest()
+    {
+        // the fake API does not persist new books, it echoes the sent book back
+        var book = new Book(0, "Teszt könyv", "Leírás", 123, "Részlet", new DateTime(2026, 1, 1));
+        Request = new RestRequest("api/v1/Books", Method.Post);
+        Request.AddJsonBody(book);
+        var response = Client.Execute<Book>(Request);
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That(response.ContentType, Does.Contain("application/json"));
+        Assert.That(response.Data, Is.EqualTo(book));
+    }
+
+    [Test]
+    public void PostInvalidBodyTest()
+    {
+        Request = new RestRequest("api/v1/Books", Method.Post);
+        Request.AddStringBody("{\"id\":\"abc\"}", ContentType.Json);
+        Response = Client.Execute(Request);
+        Assert.That(Response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+    }
+
+    [Test]
+    public void PutTest()
+    {
+        // the fake API does not persist updates, it echoes the sent book back
+        var book = new Book(5, "Módosított könyv", "Új leírás", 10, "Új részlet", new DateTime(2026, 1, 1));
+        Request = new RestRequest("api/v1/Books/5", Method.Put);
+        Request.AddJsonBody(book);
+        var response = Client.Execute<Book>(Request);
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        Assert.That(response.Data, Is.EqualTo(book));
+    }
+
+    [Test]
+    public void PutInvalidBodyTest()
+    {
+        Request = new RestRequest("api/v1/Books/5", Method.Put);
+        Request.AddStringBody("{\"pageCount\":\"sok\"}", ContentType.Json);
+        Response = Client.Execute(Request);
+        Assert.That(Response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+    }
 }

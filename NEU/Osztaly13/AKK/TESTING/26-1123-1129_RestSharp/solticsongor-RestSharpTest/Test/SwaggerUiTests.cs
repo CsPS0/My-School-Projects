@@ -62,9 +62,9 @@ public class SwaggerUiTests
         idInput.SendKeys("1");
         op.FindElement(By.CssSelector(".execute")).Click();
 
-        var status = Wait.Until(d => op.FindElement(By.CssSelector(".live-responses-table .response-col_status")));
+        var status = Wait.Until(d => op.FindElement(By.CssSelector(".live-responses-table tbody .response-col_status")));
         Assert.That(status.Text.Trim(), Is.EqualTo("200"));
-        var body = op.FindElement(By.CssSelector(".live-responses-table .response-col_description pre")).Text;
+        var body = op.FindElement(By.CssSelector(".live-responses-table tbody .response-col_description pre")).Text;
         Assert.That(body, Does.Contain("\"title\": \"Book 1\""));
     }
 }

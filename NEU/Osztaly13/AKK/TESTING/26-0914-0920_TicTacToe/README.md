@@ -10,14 +10,14 @@ Megoldás: `solticsongor-TicTacToe/solticsongor-TicTacToe.slnx`
 
 | Projekt | Típus |
 |---|---|
-| `Console` | konzol |
-| `GUI` | WPF (grafikus) |
+| `MegjelenitesKonzol` | konzol |
+| `MegjelenitesGUI` | WPF (grafikus) |
 | `Testing` | unit teszt |
-| `logicLib` | osztálykönyvtár |
+| `JatekLogika` | osztálykönyvtár (játéklogika) |
 
 ```powershell
-dotnet run --project "solticsongor-TicTacToe/Console/Console.csproj"
-dotnet run --project "solticsongor-TicTacToe/GUI/GUI.csproj"
+dotnet run --project "solticsongor-TicTacToe/MegjelenitesKonzol/MegjelenitesKonzol.csproj"
+dotnet run --project "solticsongor-TicTacToe/MegjelenitesGUI/MegjelenitesGUI.csproj"
 dotnet test "solticsongor-TicTacToe/solticsongor-TicTacToe.slnx"
 ```
 

@@ -10,6 +10,9 @@ public class Tests
     public void IsItTheGoodCode()
     {
         Assert.That(GoodLogic.CheckCodeGood("KGCW-5881-JUAH"), Is.True, "The code must follow the rules!");
+        // The PDF lists "CAJAVALK88G" as a good code, but it has only 11 characters, which breaks the
+        // PDF's own "3 blocks of 4 characters" rule (CAJAVA88G is rejected as too short for the same reason).
+        // The sample is treated as a typo; this 12-character version satisfies every rule.
         Assert.That(GoodLogic.CheckCodeGood("CAJAVALK88GK"), Is.True, "The code must follow the rules!");
     }
 
@@ -17,7 +20,10 @@ public class Tests
     public void IsItBadCode()
     {
         Assert.That(BadLogic.CheckCodeBad(""), Is.False, "The code shouldn't follow the rules! | Empty");
+        // The PDF lists "AAAK-BBBB-JCG88" as a good code, but its last block has 5 characters (4-4-5),
+        // the same shape as the PDF's own "too long" sample JACA-U88G-KMOP1. By the "3 blocks of 4" rule it is bad.
         Assert.That(BadLogic.CheckCodeBad("AAAK-BBBB-JCG88"), Is.False, "The code should've failed | Too long");
+        Assert.That(BadLogic.CheckCodeBad("CAJAVALK88G"), Is.False, "The code should've failed | Too short (PDF sample, 11 characters)");
         Assert.That(BadLogic.CheckCodeBad("AAAA-BBBB-CCCC"), Is.False, "This code should've failed | Missing required characters");
         Assert.That(BadLogic.CheckCodeBad("--GGJJCCCC1234"), Is.False, "This code should've failed | Wrong hyphen position");
         Assert.That(BadLogic.CheckCodeBad("gkjj-aaaa-8834"), Is.False, "This code should've failed | Too many A letters");

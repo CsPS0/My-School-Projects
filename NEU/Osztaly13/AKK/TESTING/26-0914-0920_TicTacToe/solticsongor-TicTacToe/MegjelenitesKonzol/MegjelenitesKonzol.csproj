@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\JatekLogika\JatekLogika.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Update="players.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

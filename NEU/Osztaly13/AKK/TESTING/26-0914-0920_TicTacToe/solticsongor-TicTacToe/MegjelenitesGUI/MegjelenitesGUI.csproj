@@ -8,4 +8,12 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\JatekLogika\JatekLogika.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\MegjelenitesKonzol\players.csv" Link="players.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
