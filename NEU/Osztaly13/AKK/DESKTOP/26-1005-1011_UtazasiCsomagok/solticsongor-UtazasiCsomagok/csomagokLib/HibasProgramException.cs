@@ -1,9 +1,8 @@
-﻿namespace csomagokLib;
+namespace csomagokLib;
 
 public class HibasProgramException : Exception
 {
-    public HibasProgramException(string message) : base(message)
+    public HibasProgramException() : base("A megadott programazonosító nem létezik.")
     {
-        Console.WriteLine($"A megadott programazonosító nem létezik.");
     }
 }

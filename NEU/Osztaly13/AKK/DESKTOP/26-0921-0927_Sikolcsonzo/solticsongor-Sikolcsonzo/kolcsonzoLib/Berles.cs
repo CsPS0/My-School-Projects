@@ -6,26 +6,33 @@ public class Berles : IBerles
     private static readonly DateOnly SzezonVeg = new(2025, 4, 21);
 
     public string SporteszkozID { get; }
-    public DateOnly Berleskezdet { get; }
+    public DateOnly BerlesKezdet { get; }
     public int NapokSzama { get; }
     public string BerloNeve { get; }
 
-    public DateOnly BerlesVege => Berleskezdet.AddDays(NapokSzama - 1);
+    // A minta szerint a bérlés vége a kezdőnap + napok száma (pl. 12.20. + 6 nap -> 12.26.).
+    public DateOnly BerlesVege => Vege(BerlesKezdet, NapokSzama);
 
-    public Berles(string sporteszkozID, DateOnly berleskezdet, int napokSzama, string berloNeve)
+    public static DateOnly Vege(DateOnly kezdet, int napokSzama) => kezdet.AddDays(napokSzama);
+
+    public Berles(string sporteszkozID, DateOnly berlesKezdet, int napokSzama, string berloNeve)
     {
-        DateOnly utolsoNap = berleskezdet.AddDays(napokSzama - 1);
-        if (berleskezdet < SzezonKezdet || utolsoNap > SzezonVeg)
+        if (!SzezonbanVan(berlesKezdet, napokSzama))
         {
             throw new HibasDatumException();
         }
 
         SporteszkozID = sporteszkozID;
-        Berleskezdet = berleskezdet;
+        BerlesKezdet = berlesKezdet;
         NapokSzama = napokSzama;
         BerloNeve = berloNeve;
     }
 
+    public static bool SzezonbanVan(DateOnly kezdet, int napokSzama)
+    {
+        return kezdet >= SzezonKezdet && Vege(kezdet, napokSzama) <= SzezonVeg;
+    }
+
     public override string ToString() =>
-        $"{Berleskezdet:yyyy. MM. dd.} - {BerlesVege:yyyy. MM. dd.} {BerloNeve}";
+        $"{BerlesKezdet:yyyy. MM. dd.} - {BerlesVege:yyyy. MM. dd.} {BerloNeve}";
 }

@@ -55,6 +55,7 @@ public class Kolcsonzesek
 
             if (talalat == null)
             {
+                hibak.Add($"Nincs ilyen sporteszköz a kölcsönzőben! - {b.BerlesKezdet:yyyy. MM. dd.} - {b.BerlesVege:yyyy. MM. dd.} {b.BerloNeve}, {b.SporteszkozID}");
                 continue;
             }
 
@@ -64,7 +65,7 @@ public class Kolcsonzesek
             }
             catch (HibasFoglalasException ex)
             {
-                hibak.Add($"{ex.Message}\t{b.Berleskezdet:yyyy. MM. dd.} - {b.BerlesVege:yyyy. MM. dd.} {b.BerloNeve}, {b.SporteszkozID}");
+                hibak.Add($"{ex.Message} - {b.BerlesKezdet:yyyy. MM. dd.} - {b.BerlesVege:yyyy. MM. dd.} {b.BerloNeve}, {b.SporteszkozID}");
             }
         }
 

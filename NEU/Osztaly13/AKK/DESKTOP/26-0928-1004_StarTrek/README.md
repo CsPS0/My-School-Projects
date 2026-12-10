@@ -10,11 +10,11 @@ Megoldás: `solticsongor-StarTrek/solticsongor-StarTrek.slnx`
 
 | Projekt | Típus |
 |---|---|
-| `Console` | konzol |
-| `GUI` | WPF (grafikus) |
+| `StarTrek` | konzol |
+| `StarTrekGUI` | WPF (grafikus) |
 | `starTrekLib` | osztálykönyvtár |
 
 ```powershell
-dotnet run --project "solticsongor-StarTrek/Console/Console.csproj"
-dotnet run --project "solticsongor-StarTrek/GUI/GUI.csproj"
+dotnet run --project "solticsongor-StarTrek/StarTrek/StarTrek.csproj"
+dotnet run --project "solticsongor-StarTrek/StarTrekGUI/StarTrekGUI.csproj"
 ```

@@ -8,7 +8,7 @@
         public override double Gyakorlottsag { get; }
 
         public override int MunkaraForditottIdo =>
-            (int)Feladatok.Feladatok.Sum(f => f.ElkeszetesiIdo * (1 + (100 - Gyakorlottsag) / 100.0));
+            (int)Feladatok.Feladatok.Sum(f => f.ElkeszitesiIdo * (1 + (100 - Gyakorlottsag) / 100.0));
 
         public Gyakornok(int id, string nev, IEnumerable<string> kepesitesek) : base(id, nev)
         {

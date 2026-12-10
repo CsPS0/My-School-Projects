@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace GUI;
+namespace AlapfilmekGUI;
 
 public partial class App : Application
 {

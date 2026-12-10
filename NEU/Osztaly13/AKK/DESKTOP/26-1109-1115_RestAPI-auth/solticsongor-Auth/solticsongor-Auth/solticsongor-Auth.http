@@ -1,6 +1,26 @@
 @solticsongor_Auth_HostAddress = http://localhost:5222
 
-GET {{solticsongor_Auth_HostAddress}}/weatherforecast/
+### Nyilvános végpont (token nélkül)
+GET {{solticsongor_Auth_HostAddress}}/api/Test/public
 Accept: application/json
+
+### Védett végpont token nélkül -> 401
+GET {{solticsongor_Auth_HostAddress}}/api/Test/protected
+Accept: application/json
+
+### 1. Bejelentkezés a demó felhasználóval -> token
+# @name login
+POST {{solticsongor_Auth_HostAddress}}/api/Auth/login
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "demo123"
+}
+
+### 2. Védett végpont a kapott tokennel -> 200
+GET {{solticsongor_Auth_HostAddress}}/api/Test/protected
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
 
 ###

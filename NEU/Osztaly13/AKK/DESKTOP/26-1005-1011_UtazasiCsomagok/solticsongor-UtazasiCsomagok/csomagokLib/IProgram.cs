@@ -1,13 +1,7 @@
-﻿namespace csomagokLib
-{
-    public interface IProgram
-    {
-        public string Nev { get; init; }
-        public int Ar { get; init; }
+namespace csomagokLib;
 
-        private void Ertekesitheto()
-        {
-            int value = Nev + Ar;
-        }
-    }
+public interface IProgram
+{
+    string Nev { get; }
+    int Ar { get; }
 }

@@ -46,7 +46,7 @@ for (int i = 1; i < foglalasSorok.Length; i++)
     }
     catch (HibasDatumException ex)
     {
-        hibak.Add($"{ex.Message}\t{sor.Trim()}");
+        hibak.Add($"{ex.Message} - {sor.Trim()}");
     }
 }
 
@@ -104,6 +104,14 @@ if (keresettKezdet < ma)
 
 Console.Write("Add meg, hány napig kölcsönöznél sílécet vagy snowboardot! ");
 int keresettNapok = int.Parse(Console.ReadLine()!.Trim());
+
+if (!Berles.SzezonbanVan(keresettKezdet, keresettNapok))
+{
+    string uzenet = new HibasDatumException().Message;
+    Console.WriteLine(uzenet);
+    File.AppendAllLines(hibaFajl, [$"{uzenet} - {keresettKezdet:yyyy. MM. dd.}, {keresettNapok} nap"]);
+    return;
+}
 
 Console.WriteLine("A megadott időszakban kölcsönözhető sporteszközök:");
 List<Sporteszkoz> szabadok = kolcsonzo.SzabadSporteszkozok(keresettKezdet, keresettNapok);

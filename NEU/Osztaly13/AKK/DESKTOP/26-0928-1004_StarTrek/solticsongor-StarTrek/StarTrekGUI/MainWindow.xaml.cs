@@ -23,7 +23,7 @@ namespace StarTrekGUI
 
             if (cbSzerep.SelectedValue is int szerepId)
             {
-                cbUrhajo.ItemsSource = tablak.UrhajokSzerepSzerint(szerepId).DefaultView;
+                cbUrhajo.ItemsSource = tablak.UrhajokSzerepSzerint(szerepId);
                 cbUrhajo.IsEnabled = true;
             }
         }
@@ -31,10 +31,10 @@ namespace StarTrekGUI
         // 10. feladat
         private void CbUrhajo_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (cbUrhajo.SelectedValue is int urhajoId)
+            if (cbUrhajo.SelectedItem is Urhajo urhajo)
             {
-                txtOsztaly.Text = tablak.OsztalyNev(urhajoId);
-                txtFaj.Text = tablak.FajNev(urhajoId);
+                txtOsztaly.Text = urhajo.Osztaly?.OsztalyNev ?? "";
+                txtFaj.Text = urhajo.Faj?.FajNev ?? "";
                 Lathatosag(Visibility.Visible);
             }
             else

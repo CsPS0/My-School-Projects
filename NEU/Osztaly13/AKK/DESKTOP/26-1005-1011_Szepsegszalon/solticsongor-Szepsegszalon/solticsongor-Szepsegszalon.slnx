@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Console/Console.csproj" />
-  <Project Path="GUI/GUI.csproj" />
+  <Project Path="Szepseg/Szepseg.csproj" />
+  <Project Path="SzepsegGUI/SzepsegGUI.csproj" />
   <Project Path="szalonLib/szalonLib.csproj" />
 </Solution>

@@ -2,7 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using filmekLib;
 
-namespace GUI;
+namespace AlapfilmekGUI;
 
 public partial class MainWindow : Window
 {

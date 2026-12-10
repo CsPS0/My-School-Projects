@@ -3,6 +3,6 @@
 public interface IBerles
 {
     string SporteszkozID { get; }
-    DateOnly Berleskezdet { get; }
+    DateOnly BerlesKezdet { get; }
     int NapokSzama { get; }
 }

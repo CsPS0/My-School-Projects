@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\csomagokLib\csomagokLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Update="programok.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

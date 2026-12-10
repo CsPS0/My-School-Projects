@@ -1,15 +1,14 @@
-﻿namespace csomagokLib;
+namespace csomagokLib;
 
-public class EgyszeruProgram : UtazasiProgram
+public sealed class EgyszeruProgram : ProgramElem
 {
-    public string Azonosito { get; init; }
-    public string Megnevezes { get; init; }
-    public string Helyszin { get; init; }
-    public int Ar { get; init; }
+    private readonly UtazasiProgram program;
 
-    public EgyszeruProgram(string data)
+    public EgyszeruProgram(UtazasiProgram program)
     {
-        string Nev = Megnevezes;
-        string Ar = int.Parse(Ar);
+        this.program = program;
     }
+
+    public override string Nev => program.Megnevezes;
+    public override int Ar => program.Ar;
 }

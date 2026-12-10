@@ -1,31 +1,7 @@
 ﻿using starTrekLib;
 
 // 3. feladat
-Tablak tablak = new Tablak();
-
-foreach (string sor in File.ReadAllLines("fajok.csv").Skip(1))
-{
-    string[] m = sor.Split(';');
-    tablak.Fajok.Rows.Add(int.Parse(m[0]), m[1].Trim());
-}
-
-foreach (string sor in File.ReadAllLines("hajo_szerepek.csv").Skip(1))
-{
-    string[] m = sor.Split(';');
-    tablak.HajoSzerepek.Rows.Add(int.Parse(m[0]), m[1].Trim());
-}
-
-foreach (string sor in File.ReadAllLines("hajo_osztalyok.csv").Skip(1))
-{
-    string[] m = sor.Split(';');
-    tablak.HajoOsztalyok.Rows.Add(int.Parse(m[0]), m[1].Trim(), int.Parse(m[2]));
-}
-
-foreach (string sor in File.ReadAllLines("urhajok.csv").Skip(1))
-{
-    string[] m = sor.Split(';');
-    tablak.Urhajok.Rows.Add(int.Parse(m[0]), m[1].Trim(), m[2].Trim(), int.Parse(m[3]), int.Parse(m[4]));
-}
+Tablak tablak = Tablak.Betolt(".");
 
 // 4. feladat
 Console.WriteLine($"4. feladat: {tablak.EnterpriseDarab()} darab űrhajó nevében szerepel az Enterprise név.");

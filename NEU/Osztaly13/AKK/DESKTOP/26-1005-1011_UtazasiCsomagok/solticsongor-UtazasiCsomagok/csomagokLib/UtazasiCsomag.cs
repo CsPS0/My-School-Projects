@@ -1,16 +1,24 @@
-﻿using System.Drawing;
-
 namespace csomagokLib;
-    
-public class UtazasiCsomag : ProgramElem
-{
-    public string Nev { get; init; }
-    public string Ar { get; init; }
 
-    public UtazasiCsomag(string data)
+public sealed class UtazasiCsomag : ProgramElem
+{
+    private readonly List<UtazasiProgram> programok;
+
+    public UtazasiCsomag() : this([])
     {
-        string[] datas = data.Split(";");
-        Nev = "Utazási csomag: ";
-        Ar = "\t-\tFt";
     }
+
+    public UtazasiCsomag(IEnumerable<UtazasiProgram> programok)
+    {
+        this.programok = programok.ToList();
+    }
+
+    public IReadOnlyList<UtazasiProgram> Elemek => programok;
+
+    public override string Nev => $"Utazási csomag: {string.Join(", ", programok.Select(x => x.Megnevezes))}";
+    public override int Ar => programok.Sum(x => x.Ar);
+
+    // Új csomagot ad vissza, az eredetit nem módosítja.
+    public static UtazasiCsomag operator +(UtazasiCsomag csomag, UtazasiProgram program) =>
+        new(csomag.programok.Append(program));
 }

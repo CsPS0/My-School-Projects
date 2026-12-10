@@ -19,12 +19,12 @@
 
         <Label Grid.Row="0" Grid.ColumnSpan="2" Content="Kérem, válasszon szerepet:"/>
         <ComboBox x:Name="cbSzerep" Grid.Row="1" Grid.ColumnSpan="2"
-                  DisplayMemberPath="SzerepNev" SelectedValuePath="SzerepID"
+                  DisplayMemberPath="SzerepNev" SelectedValuePath="SzerepId"
                   SelectionChanged="CbSzerep_SelectionChanged"/>
 
         <Label Grid.Row="2" Grid.ColumnSpan="2" Content="Kérem, válasszon űrhajót:" Margin="0,15,0,0"/>
         <ComboBox x:Name="cbUrhajo" Grid.Row="3" Grid.ColumnSpan="2" IsEnabled="False"
-                  DisplayMemberPath="UrhajoNev" SelectedValuePath="UrhajoID"
+                  DisplayMemberPath="UrhajoNev" SelectedValuePath="UrhajoId"
                   SelectionChanged="CbUrhajo_SelectionChanged"/>
 
         <Label x:Name="lblOsztaly" Grid.Row="4" Grid.Column="0" Content="Hajó osztálya:"

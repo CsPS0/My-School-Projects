@@ -1,50 +1,56 @@
-﻿using System.Threading.Channels;
+using System.Text;
+using csomagokLib;
 
-use csomagokLib;
+Console.OutputEncoding = Encoding.UTF8;
+string mappa = AppContext.BaseDirectory;
 
-Program programok = new();
-Utazas utazasok = new();
-
-string programokTXT = File.ReadAllLines("programok.txt").Skip(1);
-string utazasokTXT = File.ReadAllLines("uzazasok.txt").Skip(1);
-
-
-// Belfoldi kiiras
-foreach (int i in programokTXT)
-{
-    if (int j = 0; j = "Magyarország"; i++) {
-        Console.WriteLine($"Elérhető belföldi programok:");
-        Console.WriteLine($"{programok.Megnevezes} ({programok.Belfoldi})\t-\t{programok.Ar} Ft");
-    }
-    else (Console.WriteLine("Nem találhatóak az adatok."))
-}
-
-//Objektumok kiiras
-Console.WriteLine("Elkészített objektumok:");
-try
-{
-    foreach (int i in utazasokTXT)
-    {
-        Console.WriteLine($"{programok.Megnevezes}\t-\t{programok.Ar} Ft");
-    }
-}
-
-catch (HibasProgramException)
-{
-    Console.WriteLine($"{HibasProgramException.message}");
-}
-
-void WarningErrorOutput(string fileOtp)
-{
-    string[] lines = { $"Hiba: {Exception}, {Exception.Id}" };
-    string pathOfErrorFile = "../";
-
-    using (StreamWriter problemasFile = new StreamWriter(Path.Combine(pathOfErrorFile, "hibalista.txt")))
-    {
-        foreach (string line in lines)
+// 9. a) programok.txt beolvasása
+var programok = new Programok(
+    File.ReadAllLines(Path.Combine(mappa, "programok.txt"))
+        .Skip(1)
+        .Where(sor => !string.IsNullOrWhiteSpace(sor))
+        .Select(sor =>
         {
-            problemasFile.WriteLine(line);
-        }
-    }
-    ;
+            string[] adatok = sor.Split(';');
+            return new UtazasiProgram(adatok[0], adatok[1], adatok[2], int.Parse(adatok[3]));
+        }));
+
+// 9. b) belföldi programok
+Console.WriteLine("Elérhető belföldi programok:");
+foreach (var program in programok.BelfoldiProgramok())
+{
+    Console.WriteLine(program);
 }
+
+// 9. c) utazasok.txt feldolgozása, hibák a hibalista.txt-be
+var objektumok = new List<ProgramElem>();
+var hibak = new List<string>();
+
+foreach (string sor in File.ReadAllLines(Path.Combine(mappa, "utazasok.txt")))
+{
+    if (string.IsNullOrWhiteSpace(sor))
+    {
+        continue;
+    }
+
+    try
+    {
+        objektumok.Add(UtazasFactory.Factory(sor, programok));
+    }
+    catch (HibasProgramException ex)
+    {
+        hibak.Add($"HIBA: {ex.Message} ({sor.Trim()})");
+    }
+}
+
+File.WriteAllLines(Path.Combine(mappa, "hibalista.txt"), hibak);
+
+// 9. d) elkészített objektumok
+Console.WriteLine("Elkészített objektumok:");
+foreach (var objektum in objektumok)
+{
+    Console.WriteLine(objektum);
+}
+
+// 9. e) hibák száma
+Console.WriteLine($"Hibák száma: {hibak.Count}");

@@ -1,4 +1,4 @@
-<Window x:Class="GUI.MainWindow"
+<Window x:Class="SzepsegGUI.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Szépségszalon - Alkalmazottak adatai" Height="400" Width="500">

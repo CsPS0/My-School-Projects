@@ -2,7 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using szalonLib;
 
-namespace GUI;
+namespace SzepsegGUI;
 
 public partial class MainWindow : Window
 {

@@ -10,11 +10,11 @@ Megoldás: `solticsongor-Szepsegszalon/solticsongor-Szepsegszalon.slnx`
 
 | Projekt | Típus |
 |---|---|
-| `Console` | konzol |
-| `GUI` | WPF (grafikus) |
+| `Szepseg` | konzol |
+| `SzepsegGUI` | WPF (grafikus) |
 | `szalonLib` | osztálykönyvtár |
 
 ```powershell
-dotnet run --project "solticsongor-Szepsegszalon/Console/Console.csproj"
-dotnet run --project "solticsongor-Szepsegszalon/GUI/GUI.csproj"
+dotnet run --project "solticsongor-Szepsegszalon/Szepseg/Szepseg.csproj"
+dotnet run --project "solticsongor-Szepsegszalon/SzepsegGUI/SzepsegGUI.csproj"
 ```

@@ -1,115 +1,120 @@
-﻿using System.Data;
 using System.Globalization;
 
 namespace starTrekLib
 {
     public class Tablak
     {
-        public DataSet Adatbazis { get; } = new DataSet("StarTrek");
+        public List<Faj> Fajok { get; } = [];
+        public List<HajoOsztaly> HajoOsztalyok { get; } = [];
+        public List<HajoSzerep> HajoSzerepek { get; } = [];
+        public List<Urhajo> Urhajok { get; } = [];
 
-        public DataTable Fajok { get; } = new DataTable("Fajok");
-        public DataTable HajoOsztalyok { get; } = new DataTable("HajoOsztalyok");
-        public DataTable HajoSzerepek { get; } = new DataTable("HajoSzerepek");
-        public DataTable Urhajok { get; } = new DataTable("Urhajok");
-
-        public Tablak()
+        // 3. feladat
+        public static Tablak Betolt(string mappa)
         {
-            Adatbazis.Locale = new CultureInfo("hu-HU");
+            Tablak tablak = new Tablak();
 
-            Fajok.Columns.Add("FajID", typeof(int));
-            Fajok.Columns.Add("FajNev", typeof(string));
-            Fajok.PrimaryKey = new[] { Fajok.Columns["FajID"]! };
+            foreach (string[] m in Sorok(mappa, "fajok.csv"))
+            {
+                tablak.Fajok.Add(new Faj(int.Parse(m[0]), m[1].Trim()));
+            }
 
-            HajoOsztalyok.Columns.Add("HajoOsztalyID", typeof(int));
-            HajoOsztalyok.Columns.Add("HajoOsztalyNev", typeof(string));
-            HajoOsztalyok.Columns.Add("SzerepID", typeof(int));
-            HajoOsztalyok.PrimaryKey = new[] { HajoOsztalyok.Columns["HajoOsztalyID"]! };
+            foreach (string[] m in Sorok(mappa, "hajo_szerepek.csv"))
+            {
+                tablak.HajoSzerepek.Add(new HajoSzerep(int.Parse(m[0]), m[1].Trim()));
+            }
 
-            HajoSzerepek.Columns.Add("SzerepID", typeof(int));
-            HajoSzerepek.Columns.Add("SzerepNev", typeof(string));
-            HajoSzerepek.PrimaryKey = new[] { HajoSzerepek.Columns["SzerepID"]! };
+            foreach (string[] m in Sorok(mappa, "hajo_osztalyok.csv"))
+            {
+                tablak.HajoOsztalyok.Add(new HajoOsztaly(int.Parse(m[0]), m[1].Trim(), int.Parse(m[2])));
+            }
 
-            Urhajok.Columns.Add("UrhajoID", typeof(int));
-            Urhajok.Columns.Add("Azonosito", typeof(string));
-            Urhajok.Columns.Add("UrhajoNev", typeof(string));
-            Urhajok.Columns.Add("HajoOsztalyID", typeof(int));
-            Urhajok.Columns.Add("FajID", typeof(int));
-            Urhajok.PrimaryKey = new[] { Urhajok.Columns["UrhajoID"]! };
+            foreach (string[] m in Sorok(mappa, "urhajok.csv"))
+            {
+                tablak.Urhajok.Add(new Urhajo(int.Parse(m[0]), m[1].Trim(), m[2].Trim(), int.Parse(m[3]), int.Parse(m[4])));
+            }
 
-            Adatbazis.Tables.AddRange(new[] { Fajok, HajoOsztalyok, HajoSzerepek, Urhajok });
+            tablak.KapcsolatokBeallitasa();
+            return tablak;
+        }
 
-            // 1:N kapcsolatok (idegen kulcs kényszer nélkül)
-            Adatbazis.Relations.Add("Faj_Urhajo",
-                Fajok.Columns["FajID"]!, Urhajok.Columns["FajID"]!, false);
-            Adatbazis.Relations.Add("Osztaly_Urhajo",
-                HajoOsztalyok.Columns["HajoOsztalyID"]!, Urhajok.Columns["HajoOsztalyID"]!, false);
-            Adatbazis.Relations.Add("Szerep_Osztaly",
-                HajoSzerepek.Columns["SzerepID"]!, HajoOsztalyok.Columns["SzerepID"]!, false);
+        private static IEnumerable<string[]> Sorok(string mappa, string fajlNev)
+        {
+            return File.ReadAllLines(Path.Combine(mappa, fajlNev))
+                .Skip(1)
+                .Where(sor => sor.Trim() != "")
+                .Select(sor => sor.Split(';'));
+        }
+
+        // 1:N kapcsolatok: hajo_szerepek -> hajo_osztalyok, hajo_osztalyok -> urhajok, fajok -> urhajok
+        private void KapcsolatokBeallitasa()
+        {
+            Dictionary<int, HajoSzerep> szerepek = HajoSzerepek.ToDictionary(sz => sz.SzerepId);
+            Dictionary<int, HajoOsztaly> osztalyok = HajoOsztalyok.ToDictionary(o => o.OsztalyId);
+            Dictionary<int, Faj> fajok = Fajok.ToDictionary(f => f.FajId);
+
+            foreach (HajoOsztaly osztaly in HajoOsztalyok)
+            {
+                if (szerepek.TryGetValue(osztaly.SzerepId, out HajoSzerep? szerep))
+                {
+                    osztaly.Szerep = szerep;
+                    szerep.HajoOsztalyok.Add(osztaly);
+                }
+            }
+
+            foreach (Urhajo urhajo in Urhajok)
+            {
+                if (osztalyok.TryGetValue(urhajo.OsztalyId, out HajoOsztaly? osztaly))
+                {
+                    urhajo.Osztaly = osztaly;
+                    osztaly.Urhajok.Add(urhajo);
+                }
+
+                if (fajok.TryGetValue(urhajo.FajId, out Faj? faj))
+                {
+                    urhajo.Faj = faj;
+                    faj.Urhajok.Add(urhajo);
+                }
+            }
         }
 
         // 4. feladat
         public int EnterpriseDarab()
         {
-            return Urhajok.AsEnumerable()
-                .Count(r => r.Field<string>("UrhajoNev")!.Contains("Enterprise"));
+            return Urhajok.Count(u => u.UrhajoNev.Contains("Enterprise"));
         }
 
         // 5. feladat
         public int OsztalyokSzerepSzerint(string szerepNev)
         {
-            DataRow? szerep = HajoSzerepek.AsEnumerable()
-                .FirstOrDefault(r => r.Field<string>("SzerepNev") == szerepNev);
+            HajoSzerep? szerep = HajoSzerepek.FirstOrDefault(sz => sz.SzerepNev == szerepNev);
 
             if (szerep == null) return -1;
 
-            return szerep.GetChildRows("Szerep_Osztaly").Length;
+            return szerep.HajoOsztalyok.Count;
         }
 
         // 6. feladat
         public List<(string Nev, int Darab)> LegtobbHajosOsztalyok(int db)
         {
-            return HajoOsztalyok.AsEnumerable()
-                .Select(o => (Nev: o.Field<string>("HajoOsztalyNev")!,
-                              Darab: o.GetChildRows("Osztaly_Urhajo").Length))
+            return HajoOsztalyok
+                .Select(o => (Nev: o.OsztalyNev, Darab: o.Urhajok.Count))
                 .OrderByDescending(x => x.Darab)
                 .Take(db)
                 .ToList();
         }
 
         // 8. feladat
-        public DataView SzerepekRendezve()
+        public List<HajoSzerep> SzerepekRendezve()
         {
-            return new DataView(HajoSzerepek, "", "SzerepNev ASC", DataViewRowState.CurrentRows);
+            StringComparer magyar = StringComparer.Create(new CultureInfo("hu-HU"), false);
+            return HajoSzerepek.OrderBy(sz => sz.SzerepNev, magyar).ToList();
         }
 
         // 9. feladat
-        public DataTable UrhajokSzerepSzerint(int szerepId)
+        public List<Urhajo> UrhajokSzerepSzerint(int szerepId)
         {
-            DataTable eredmeny = Urhajok.Clone();
-            eredmeny.Locale = Adatbazis.Locale;
-
-            foreach (DataRow hajo in Urhajok.Rows)
-            {
-                DataRow? osztaly = hajo.GetParentRow("Osztaly_Urhajo");
-                if (osztaly != null && osztaly.Field<int>("SzerepID") == szerepId)
-                {
-                    eredmeny.ImportRow(hajo);
-                }
-            }
-            return eredmeny;
-        }
-
-        // 10. feladat
-        public string OsztalyNev(int urhajoId)
-        {
-            DataRow? hajo = Urhajok.Rows.Find(urhajoId);
-            return hajo?.GetParentRow("Osztaly_Urhajo")?.Field<string>("HajoOsztalyNev") ?? "";
-        }
-
-        public string FajNev(int urhajoId)
-        {
-            DataRow? hajo = Urhajok.Rows.Find(urhajoId);
-            return hajo?.GetParentRow("Faj_Urhajo")?.Field<string>("FajNev") ?? "";
+            return Urhajok.Where(u => u.Osztaly?.SzerepId == szerepId).ToList();
         }
     }
 }

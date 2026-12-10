@@ -1,38 +1,23 @@
-﻿namespace csomagokLib;
+namespace csomagokLib;
 
 public class UtazasiProgram
 {
-    public string Azonosito { get; init; }
-    public string Megnevezes { get; init; }
-    public string Helyszin { get; init; }
-    public int Ar { get; init; }
+    public const string BelfoldiHelyszin = "Magyarország";
 
-    public UtazasiProgram(string adat)
+    public string Azonosito { get; }
+    public string Megnevezes { get; }
+    public string Helyszin { get; }
+    public int Ar { get; }
+
+    public bool Belfoldi => Helyszin == BelfoldiHelyszin;
+
+    public UtazasiProgram(string azonosito, string megnevezes, string helyszin, int ar)
     {
-        var adatok = adat.Split(';');
-        Azonosito = adatok[0];
-        Megnevezes = adatok[1];
-        Helyszin = adatok[2];
-        Ar = int.Parse(adatok[3]);
+        Azonosito = azonosito;
+        Megnevezes = megnevezes;
+        Helyszin = helyszin;
+        Ar = ar;
     }
 
-    public void Belfoldi()
-    {
-        try
-        {
-            if (Helyszin == "Magyarország")
-            {
-                Console.WriteLine($"Belföldi program: {Megnevezes}, Ár: {Ar} Ft");
-            }
-        }
-        catch
-        {
-            Console.WriteLine("Nem magyarországi");
-        }
-    }
-
-    public void OutPut()
-    {
-        ToString();
-    }
+    public override string ToString() => $"{Megnevezes} ({Helyszin}) - {ArFormatum.Formaz(Ar)}";
 }

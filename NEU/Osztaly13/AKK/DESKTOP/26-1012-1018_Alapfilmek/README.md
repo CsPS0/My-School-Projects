@@ -10,11 +10,11 @@ Megoldás: `solticsongor-Alapfilmek/solticsongor-Alapfilmek.slnx`
 
 | Projekt | Típus |
 |---|---|
-| `Console` | konzol |
-| `GUI` | WPF (grafikus) |
+| `Alapfilmek` | konzol |
+| `AlapfilmekGUI` | WPF (grafikus) |
 | `filmekLib` | osztálykönyvtár |
 
 ```powershell
-dotnet run --project "solticsongor-Alapfilmek/Console/Console.csproj"
-dotnet run --project "solticsongor-Alapfilmek/GUI/GUI.csproj"
+dotnet run --project "solticsongor-Alapfilmek/Alapfilmek/Alapfilmek.csproj"
+dotnet run --project "solticsongor-Alapfilmek/AlapfilmekGUI/AlapfilmekGUI.csproj"
 ```

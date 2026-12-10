@@ -1,18 +1,21 @@
-﻿namespace csomagokLib;
+namespace csomagokLib;
 
-public class UtazasFactory
+public static class UtazasFactory
 {
-    public string Azonosito { get; init; }
-    public string Megnevezes { get; init; }
-    public string Helyszin { get; init; }
-    public int Ar { get; init; }
-
-    public UtazasFactory(string adat)
+    public static ProgramElem Factory(string sor, Programok programok)
     {
-        var adatok = adat.Split(';');
-        Azonosito = adatok[0];
-        Megnevezes = adatok[1];
-        Helyszin = adatok[2];
-        Ar = int.Parse(adatok[3]);
+        string[] azonositok = sor.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+        if (azonositok.Length == 1)
+        {
+            return new EgyszeruProgram(programok[azonositok[0]]);
+        }
+
+        var csomag = new UtazasiCsomag();
+        foreach (string azonosito in azonositok)
+        {
+            csomag += programok[azonosito];
+        }
+        return csomag;
     }
 }

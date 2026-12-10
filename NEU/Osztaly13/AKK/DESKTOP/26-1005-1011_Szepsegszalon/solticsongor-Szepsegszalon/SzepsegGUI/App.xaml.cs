@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace GUI
+namespace SzepsegGUI
 {
     public partial class App : Application
     {

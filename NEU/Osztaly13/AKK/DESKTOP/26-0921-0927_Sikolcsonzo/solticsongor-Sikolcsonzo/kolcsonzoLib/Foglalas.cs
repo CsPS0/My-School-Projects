@@ -8,20 +8,20 @@ public class Foglalas
 
     public bool SzabadE(DateOnly kezdet, int napokSzama)
     {
-        DateOnly veg = kezdet.AddDays(napokSzama - 1);
+        DateOnly veg = Berles.Vege(kezdet, napokSzama).AddDays(-1);
 
         return !berlesek.Any(b =>
         {
             int extraSzervizNap = b.NapokSzama > 5 ? 1 : 0;
-            DateOnly foglaltVeg = b.BerlesVege.AddDays(extraSzervizNap);
+            DateOnly foglaltVeg = b.BerlesVege.AddDays(extraSzervizNap - 1);
 
-            return kezdet <= foglaltVeg && b.Berleskezdet <= veg;
+            return kezdet <= foglaltVeg && b.BerlesKezdet <= veg;
         });
     }
 
     public static Foglalas operator +(Foglalas f, Berles b)
     {
-        if (!f.SzabadE(b.Berleskezdet, b.NapokSzama))
+        if (!f.SzabadE(b.BerlesKezdet, b.NapokSzama))
         {
             throw new HibasFoglalasException();
         }
@@ -34,7 +34,7 @@ public class Foglalas
     {
         List<string> sorok = [];
 
-        foreach (var b in berlesek.OrderBy(b => b.Berleskezdet))
+        foreach (var b in berlesek.OrderBy(b => b.BerlesKezdet))
         {
             sorok.Add(b.ToString());
 

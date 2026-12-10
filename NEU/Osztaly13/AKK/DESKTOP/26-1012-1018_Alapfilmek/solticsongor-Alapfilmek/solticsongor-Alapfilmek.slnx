@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Console/Console.csproj" />
+  <Project Path="Alapfilmek/Alapfilmek.csproj" />
   <Project Path="filmekLib/filmekLib.csproj" />
-  <Project Path="GUI/GUI.csproj" />
+  <Project Path="AlapfilmekGUI/AlapfilmekGUI.csproj" />
 </Solution>

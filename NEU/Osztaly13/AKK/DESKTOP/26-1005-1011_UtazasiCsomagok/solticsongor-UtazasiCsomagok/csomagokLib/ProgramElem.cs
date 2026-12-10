@@ -1,10 +1,9 @@
-﻿namespace csomagokLib
+namespace csomagokLib;
+
+public abstract class ProgramElem : IProgram
 {
-    public class ProgramElem
-    {
-        public void OutPut()
-        {
-            ToString();
-        }
-    }
+    public abstract string Nev { get; }
+    public abstract int Ar { get; }
+
+    public override string ToString() => $"{Nev} - {ArFormatum.Formaz(Ar)}";
 }

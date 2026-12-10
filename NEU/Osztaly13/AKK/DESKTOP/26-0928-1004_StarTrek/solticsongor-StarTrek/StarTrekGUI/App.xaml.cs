@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace GUI
+namespace StarTrekGUI
 {
     public partial class App : Application { }
 
