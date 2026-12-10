@@ -4,7 +4,7 @@ CREATE TABLE jegyek (
     Tantargy_ID int,
     Jegy int,
     Diak varchar(20),
-    Tanar varchar(25),
+    Tanar varchar(20),
     Beirva DateTime DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (Tantargy_ID) REFERENCES tantargyak(Id)
 );

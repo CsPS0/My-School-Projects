@@ -59,7 +59,7 @@ GROUP BY u.id, u.nev
 HAVING COUNT(*) >= 6;
 
 -- 13. feladat
-SELECT ROUND(AVG(DATEDIFF(veg, kezdet)), 2) AS `Gemini kuldetesek atlagos hosszusaga`
+SELECT ROUND(AVG(DATEDIFF(veg, kezdet)), 2) AS `Gemini küldetések átlagos hosszúsága`
 FROM kuldetes
 WHERE megnevezes LIKE 'Gemini%';
 
@@ -74,7 +74,7 @@ ORDER BY COUNT(*) DESC
 LIMIT 3;
 
 -- 15. feladat
-SELECT COUNT(*) AS `Robik szama`
+SELECT COUNT(*) AS `Robik száma`
 FROM urhajos
 WHERE nev LIKE 'Robert%';
 

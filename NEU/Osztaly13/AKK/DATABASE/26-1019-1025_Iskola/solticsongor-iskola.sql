@@ -38,7 +38,6 @@ CREATE TABLE `diakok` (
   `nev` VARCHAR(100) NOT NULL,
   `szuletesi_ido` DATE NOT NULL,
   `osztaly` VARCHAR(10) NOT NULL,
-  `kor` INT GENERATED ALWAYS AS (TIMESTAMPDIFF(YEAR, `szuletesi_ido`, CURDATE())) VIRTUAL,
   PRIMARY KEY (`taj`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
@@ -99,7 +98,13 @@ INSERT INTO `tanulja` (`diak_taj`, `tanmenet_id`, `tanev`) VALUES
   ('987654321', 'TM-PROG-13', '2025/2026'),
   ('112233445', 'TM-ADAT-12', '2024/2025');
 
-SELECT `taj`, `nev`, `osztaly`, `szuletesi_ido`, `kor` FROM `diakok`;
+-- A kor a mai dátumtól függ, ezért nem tárolt/generált oszlop, hanem nézetben számoljuk.
+CREATE OR REPLACE VIEW `diakok_kor` AS
+SELECT `taj`, `nev`, `osztaly`, `szuletesi_ido`,
+  TIMESTAMPDIFF(YEAR, `szuletesi_ido`, CURDATE()) AS `kor`
+FROM `diakok`;
+
+SELECT `taj`, `nev`, `osztaly`, `szuletesi_ido`, `kor` FROM `diakok_kor`;
 
 SELECT t.`nev`, t.`email`, GROUP_CONCAT(v.`vegzettseg` SEPARATOR ', ') AS `vegzettsegek`
 FROM `tanarok` t

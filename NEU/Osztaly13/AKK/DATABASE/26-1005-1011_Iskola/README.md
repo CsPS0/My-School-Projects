@@ -15,8 +15,7 @@ docker exec -it db mysql -u root -p
 A `mysql>` promptban (jelszó: `jelszo`):
 
 ```sql
-CREATE DATABASE iskola;
-USE iskola;
+SOURCE /feladat/sql/iskola-database.sql;
 SOURCE /feladat/sql/tantargyak-table.sql;
 SOURCE /feladat/sql/jegyek-table.sql;
 SOURCE /feladat/sql/jegyeim.sql;

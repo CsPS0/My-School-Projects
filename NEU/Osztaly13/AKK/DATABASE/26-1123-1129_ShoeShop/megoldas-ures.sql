@@ -1,7 +1,11 @@
 -- 1. feladat
 CREATE DATABASE `shoe_shop`
-DEFAULT CHARACTER SET utf8mb4
-COLLATE utf8mb4_hungarian_ci;
+DEFAULT CHARACTER SET utf8
+COLLATE utf8_hungarian_ci;
+
+-- 2. feladat
+-- docker run --name shoe_shop -v ${PWD}:/feladat -e MYSQL_ROOT_PASSWORD=jelszo -d mysql
+SOURCE /feladat/shoe-shop.sql;
 
 -- 3. feladat
 SELECT `brand_name`, `country`
