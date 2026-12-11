@@ -18,13 +18,13 @@ CREATE TABLE `focista` (
 DELETE FROM `focista`;
 -- 6.feladat
 INSERT INTO `focista` (`nev`, `szarmazas`, `szuletett`, `csapat`, `golok_szama`)
-VALUES ("Lionel Messi", "argentin", "1987-06-24", "Barcelona", 656);
+VALUES ('Lionel Messi', 'argentin', '1987-06-24', 'Barcelona', 656);
 -- 7.feladat
-INSERT INTO `focista` (`nev`, `szarmazas`, `szuletett`, `csapat`, `golok_szama`)
-VALUES ("Cristiano Ronaldo", "portugál", "1985-02-05", "Juventus", 619);
+INSERT INTO `focista`
+VALUES ('Cristiano Ronaldo', 'portugál', '1985-02-05', 'Juventus', 619);
 -- 8.feladat
 INSERT INTO `focista` (`nev`, `szarmazas`, `szuletett`, `csapat`, `golok_szama`)
 VALUES 
-("Robert Lewandowski", "lengyel", "1988-08-21", "Bayern München", 436),
-("Luis Suarez", "uruguay", "1987-01-24", "Barcelona", 420),
-("Zlatan Ibrahimovic", "svéd", "1981-10-03", "L. A. Galaxy", 405);
+('Robert Lewandowski', 'lengyel', '1988-08-21', 'Bayern München', 436),
+('Luis Suarez', 'uruguay', '1987-01-24', 'Barcelona', 420),
+('Zlatan Ibrahimovic', 'svéd', '1981-10-03', 'L. A. Galaxy', 405);

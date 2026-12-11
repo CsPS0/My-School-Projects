@@ -26,12 +26,12 @@ INSERT INTO `tipus` (
     `rogzites`
 ) 
 VALUES 
-('4th Dimension roller coaster', 'gyártás alatt', 2002, 8, 'váll fölött'),
-('Bobsled roller coaster', 'gyártás alatt', 1929, 21, 'ölben'),
-('Dive Coaster', 'gyártás alatt', 1998, 14, 'váll fölött'),
-('Floorless Coaster', 'gyártás alatt', 1999, 14, 'váll fölött'),
-('Flying roller coaster', 'gyártás alatt', 1997, 26, 'váll fölött'),
-('Inverted roller coaster', 'gyártás alatt', 1992, 189, 'váll fölött'),
-('Pipeline roller coaster', 'beszüntetve', 1984, 12, 'váll fölött'),
-('Stand-up roller coaster', 'gyártás alatt', 1982, 21, NULL),
-('Suspended roller coaster', 'gyártás alatt', 1902, 37, NULL);
+('4th Dimension roller coaster', FALSE, 2002, 8, 'váll fölött'),
+('Bobsled roller coaster', FALSE, 1929, 21, 'ölben'),
+('Dive Coaster', FALSE, 1998, 14, 'váll fölött'),
+('Floorless Coaster', FALSE, 1999, 14, 'váll fölött'),
+('Flying roller coaster', FALSE, 1997, 26, 'váll fölött'),
+('Inverted roller coaster', FALSE, 1992, 189, 'váll fölött'),
+('Pipeline roller coaster', TRUE, 1984, 12, 'váll fölött'),
+('Stand-up roller coaster', FALSE, 1982, 21, NULL),
+('Suspended roller coaster', FALSE, 1902, 37, NULL);

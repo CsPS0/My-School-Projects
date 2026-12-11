@@ -23,6 +23,12 @@ CREATE TABLE `urhajok` (
   CONSTRAINT `pk_urhajok` PRIMARY KEY (`urhajo_id`)
 );
 
+CREATE TABLE `hajo_osztalyok` (
+  `osztaly_id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `osztaly_nev` VARCHAR(20),
+  `szerep_id` INT
+);
+
 INSERT INTO `hajo_osztalyok` (`osztaly_id`, `osztaly_nev`, `szerep_id`) VALUES
 (1, 'Constitution', 1),
 (2, 'Defiant', 2),

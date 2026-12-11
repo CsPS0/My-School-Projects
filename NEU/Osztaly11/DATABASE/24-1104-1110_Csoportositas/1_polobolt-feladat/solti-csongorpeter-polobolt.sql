@@ -22,3 +22,7 @@ SELECT `tipus`, COUNT(*) FROM `polobolt` GROUP BY `tipus`;
 SELECT `szin`, COUNT(*) FROM `polobolt` GROUP BY `szin`;
 -- 14. feladat
 SELECT `szin`, COUNT(*) FROM `polobolt` WHERE `tipus` = 'póló' GROUP BY `szin`;
+-- 15. feladat
+SELECT `meret`, COUNT(*) FROM `polobolt` WHERE `tipus` = 'trikó' GROUP BY `meret`;
+-- 16. feladat
+SELECT `szin`, `meret`, COUNT(*) FROM `polobolt` GROUP BY `szin`, `meret`;
