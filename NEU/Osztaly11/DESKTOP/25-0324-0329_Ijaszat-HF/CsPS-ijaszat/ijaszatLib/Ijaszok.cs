@@ -3,10 +3,20 @@
     public class Ijaszok
     {
         readonly List<Ijasz> ijaszLista;
+        readonly string naploFajl;
 
-        public Ijaszok()
+        public Ijaszok(string naploFajl = "naplo.txt")
         {
             ijaszLista = new List<Ijasz>();
+            this.naploFajl = naploFajl;
+            File.WriteAllText(naploFajl, "");
+        }
+
+        // kiírja a szöveget a konzolra, és a naplófájlba is elmenti
+        public void Naplo(string szoveg)
+        {
+            Console.WriteLine(szoveg);
+            File.AppendAllText(naploFajl, szoveg + Environment.NewLine);
         }
 
         public void Hozzaad(Ijasz ijasz)
@@ -19,9 +29,9 @@
             foreach (var ijasz in ijaszLista)
             {
                 bool siker = ijasz.Lo();
-                Console.WriteLine(siker
+                Naplo(siker
                     ? $"Lövés sikeres: {ijasz.Info()}"
-                    : $"Túl fáradt: {ijasz.Info()}");
+                    : $"Túl fáradt, pihennie kell: {ijasz.Info()}");
             }
         }
 
@@ -30,16 +40,16 @@
             foreach (var ijasz in ijaszLista)
             {
                 ijasz.Pihen();
-                Console.WriteLine($"Pihent: {ijasz.Info()}");
+                Naplo($"Az íjász pihen egy kicsit... Pihent: {ijasz.Info()}");
             }
         }
 
         public void Listaz()
         {
-            Console.WriteLine("Íjász lista:");
+            Naplo("Íjász lista:");
             foreach (var ijasz in ijaszLista)
             {
-                Console.WriteLine(ijasz.Info());
+                Naplo(ijasz.Info());
             }
         }
 

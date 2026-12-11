@@ -293,3 +293,115 @@ if (!(elsoSzamjegy > 4 || masodikSzamjegy > 4 || harmadikSzamjegy > 4 || negyedi
 }
 
 #endregion
+
+#region Gyakorló feladatsor (szekvencia, if)
+
+//1. Feladat: (megoldva az Alapok projektben, 9. feladat)
+
+//2. Feladat:
+
+Console.Write("Add meg a napi bevételt (Ft): ");
+int napiBevetel = int.Parse(Console.ReadLine()!);
+int jutalom = (int)Math.Round(napiBevetel * 0.05, MidpointRounding.AwayFromZero);
+Console.WriteLine($"A jutalom: {jutalom} Ft");
+
+//3. Feladat:
+
+int szinhazAr = 2500;
+int komolyzeneAr = 2200;
+int nepzeneAr = 2400;
+
+Console.Write($"Hányan mennek színházba? ({szinhazAr} Ft/fő): ");
+int szinhazDb = int.Parse(Console.ReadLine()!);
+Console.Write($"Hányan mennek komolyzenei koncertre? ({komolyzeneAr} Ft/fő): ");
+int komolyzeneDb = int.Parse(Console.ReadLine()!);
+Console.Write($"Hányan mennek népzenei koncertre? ({nepzeneAr} Ft/fő): ");
+int nepzeneDb = int.Parse(Console.ReadLine()!);
+
+int jegyekOsszesen = szinhazDb * szinhazAr + komolyzeneDb * komolyzeneAr + nepzeneDb * nepzeneAr;
+Console.WriteLine($"A jegyek összesen: {jegyekOsszesen} Ft");
+
+//4. Feladat:
+
+Console.Write("Hányadik nap van a hónapban?: ");
+int honapNapja = int.Parse(Console.ReadLine()!);
+Console.Write("Hány óra van?: ");
+int hanyOra = int.Parse(Console.ReadLine()!);
+
+int elteltOrak = (honapNapja - 1) * 24 + hanyOra;
+Console.WriteLine($"A hónapban eddig {elteltOrak} óra telt el.");
+
+//5. Feladat:
+
+Console.Write("Add meg az órát: ");
+int pontosOra = int.Parse(Console.ReadLine()!);
+Console.Write("Add meg a percet: ");
+int pontosPerc = int.Parse(Console.ReadLine()!);
+Console.Write("Add meg a másodpercet: ");
+int pontosMasodperc = int.Parse(Console.ReadLine()!);
+
+if (pontosOra < 0 || pontosOra > 23 || pontosPerc < 0 || pontosPerc > 59 || pontosMasodperc < 0 || pontosMasodperc > 59)
+{
+    Console.WriteLine("Hibás időpont, nem tudok számolni!");
+}
+else
+{
+    Console.WriteLine($"A nap {pontosOra + 1}. órájában vagyunk.");
+}
+
+//6. Feladat:
+
+Console.Write("Hány pontot értél el a dolgozaton?: ");
+double elertPont = double.Parse(Console.ReadLine()!);
+Console.Write("Mennyi a maximális pontszám?: ");
+double maxPont = double.Parse(Console.ReadLine()!);
+
+if (elertPont > maxPont)
+{
+    Console.WriteLine("Nem megfelelő adatok.");
+}
+else if (elertPont >= maxPont * 0.85)
+{
+    Console.WriteLine("Jól dolgoztál, ötös a dolgozatod. Ügyes vagy.");
+}
+else
+{
+    Console.WriteLine("Ezt a témakört még gyakorolni kell.");
+}
+
+//7. Feladat:
+
+Console.Write("Hány órakor feküdtél le? (óra): ");
+int lefekvesOra = int.Parse(Console.ReadLine()!);
+Console.Write("Hány órakor feküdtél le? (perc): ");
+int lefekvesPerc = int.Parse(Console.ReadLine()!);
+Console.Write("Hány órakor keltél fel? (óra): ");
+int felkelesOra = int.Parse(Console.ReadLine()!);
+Console.Write("Hány órakor keltél fel? (perc): ");
+int felkelesPerc = int.Parse(Console.ReadLine()!);
+
+// percekben számolunk, így az éjfél előtti/utáni lefekvés is működik
+int lefekves = lefekvesOra * 60 + lefekvesPerc;
+int felkeles = felkelesOra * 60 + felkelesPerc;
+int alvasPerc = felkeles - lefekves;
+if (alvasPerc < 0)
+{
+    alvasPerc += 24 * 60;
+}
+
+Console.WriteLine($"{alvasPerc / 60} órát és {alvasPerc % 60} percet aludtál.");
+
+if (alvasPerc < 7 * 60)
+{
+    Console.WriteLine("Túl keveset aludtál.");
+}
+else if (alvasPerc <= 9 * 60)
+{
+    Console.WriteLine("Megfelelő alvásmennyiség.");
+}
+else
+{
+    Console.WriteLine("Túl sokat aludtál.");
+}
+
+#endregion

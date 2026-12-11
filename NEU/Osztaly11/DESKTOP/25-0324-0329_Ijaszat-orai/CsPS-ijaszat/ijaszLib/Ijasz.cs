@@ -62,7 +62,7 @@
         }
         public Ijasz()
         {
-            AlloKepesseg = random.Next(50, 76);
+            AlloKepesseg = random.Next(30, 61);
             Ugyesseg = 1;
             Szint = 1;
             tapasztalat = 0;

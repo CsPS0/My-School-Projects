@@ -4,27 +4,40 @@ class Program
 {
     static void Main()
     {
-        Ijaszok csapat = new Ijaszok();
+        // a csapat mindent a konzolra és a naplo.txt fájlba is kiír
+        Ijaszok csapat = new Ijaszok("naplo.txt");
+
+        // kezdő íjász paraméterek nélkül
+        Ijasz kezdo = new Ijasz();
+        csapat.Hozzaad(kezdo);
+        csapat.Naplo($"Új kezdő íjász: {kezdo.Info()}");
 
         Random rnd = new Random();
         for (int i = 0; i < 3; i++)
         {
             int ugy = rnd.Next(3, 6);
-            csapat.Hozzaad(new Ijasz(ugy));
+            Ijasz ugyes = new Ijasz(ugy);
+            csapat.Hozzaad(ugyes);
+            csapat.Naplo($"Új ügyes íjász: {ugyes.Info()}");
         }
 
+        csapat.Naplo("");
         csapat.Listaz();
 
-        Console.WriteLine("\nLövetés mindenkivel:");
-        csapat.LoMind();
+        // addig lövetünk, hogy a kezdő íjász biztosan elfáradjon
+        for (int kor = 1; kor <= 10; kor++)
+        {
+            csapat.Naplo($"\nLövetés mindenkivel ({kor}. kör):");
+            csapat.LoMind();
+        }
 
-        Console.WriteLine("\nPihentetés mindenkivel:");
+        csapat.Naplo("\nPihentetés mindenkivel:");
         csapat.PihentetMind();
 
-        Console.WriteLine("\nLegügyesebb:");
-        Console.WriteLine(csapat.Legugyesebb()?.Info());
+        csapat.Naplo("\nLegügyesebb:");
+        csapat.Naplo(csapat.Legugyesebb()?.Info() ?? "");
 
-        Console.WriteLine("\nLegmagasabb szintű:");
-        Console.WriteLine(csapat.LegmagasabbSzintu()?.Info());
+        csapat.Naplo("\nLegmagasabb szintű:");
+        csapat.Naplo(csapat.LegmagasabbSzintu()?.Info() ?? "");
     }
 }

@@ -201,6 +201,26 @@ Console.WriteLine($"Pozitív számok aránya: {pozitivSzazalek:F2}%");
 Thread.Sleep(500);
 Console.WriteLine("");
 // ---sortores---
+
+// l. Utolsó átlagnál kisebb elem
+Console.ForegroundColor = ConsoleColor.Green;
+Console.WriteLine("l. Feladat|Utolsó átlagnál kisebb elem");
+Console.ResetColor();
+
+int utolsoKisebbIndex = Array.FindLastIndex(szamok, x => x < atlag);
+if (utolsoKisebbIndex >= 0)
+{
+    Console.WriteLine($"Az utolsó átlagnál kisebb elem: {szamok[utolsoKisebbIndex]} ({utolsoKisebbIndex + 1}. szám)");
+}
+else
+{
+    Console.WriteLine("Nincs átlagnál kisebb elem.");
+}
+
+// ---sortores---
+Thread.Sleep(500);
+Console.WriteLine("");
+// ---sortores---
 #endregion
 
 #region pause

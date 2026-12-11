@@ -82,6 +82,10 @@ void RombuszRajzolo(int magassag)
         Console.WriteLine(new string('*', i * 2 + 1));
     }
 }
+
+Console.Write("Add meg a rombusz magasságát: ");
+int rombuszMagassag = Convert.ToInt32(Console.ReadLine());
+RombuszRajzolo(rombuszMagassag);
 #endregion
 
 #region pause
@@ -95,32 +99,35 @@ Thread.Sleep(1000);
 Console.ResetColor();
 #endregion
 
-//#region 3. Feladat
-//Console.ForegroundColor = ConsoleColor.Red;
-//Console.WriteLine("3. Feladat");
-//Console.ResetColor();
+#region 3. Feladat
+Console.ForegroundColor = ConsoleColor.Red;
+Console.WriteLine("3. Feladat");
+Console.ResetColor();
 
-//void FibonacciSorozat(int n)
-//{
-//    int a = 0, b = 1, c;
+void Penzvaltas(int osszeg)
+{
+    // Ötre kerekítés: 1, 2 -> lefelé, 3, 4 -> 5-re, 6, 7 -> 5-re, 8, 9 -> felfelé
+    int kerekitett = (int)Math.Round(osszeg / 5.0, MidpointRounding.AwayFromZero) * 5;
+    Console.WriteLine($"Kerekített összeg: {kerekitett} Ft");
 
-//    Console.WriteLine("A Fibonacci sorozat:");
-//    Console.Write($"{a} {b} ");
+    int[] ermek = { 200, 100, 50, 20, 10, 5 };
+    int maradek = kerekitett;
 
-//    for (int i = 2; i < n; i++)
-//    {
-//        c = a + b;
-//        Console.Write($"{c} ");
-//        a = b;
-//        b = c;
-//    }
-//    Console.WriteLine();
-//}
+    for (int i = 0; i < ermek.Length; i++)
+    {
+        int darab = maradek / ermek[i];
+        maradek = maradek % ermek[i];
+        if (darab > 0)
+        {
+            Console.WriteLine($"{ermek[i]} Ft-os: {darab} db");
+        }
+    }
+}
 
-//Console.Write("Add meg hány Fibonacci számot szeretnél: ");
-//int szam = Convert.ToInt32(Console.ReadLine());
-//Console.WriteLine($"A Fibonacciszámod {FibonacciSorozat(szam)} lett");
-//#endregion
+Console.Write("Add meg az összeget: ");
+int penzOsszeg = Convert.ToInt32(Console.ReadLine());
+Penzvaltas(penzOsszeg);
+#endregion
 
 #region pause
 Console.ForegroundColor = ConsoleColor.Green;
@@ -393,7 +400,20 @@ bool EmailE(string szoveg)
     bool vanKukac = szoveg.Contains("@");
     bool vanPont = szoveg.Contains(".");
 
-    bool megfelelE = (vanKukac && vanPont);
+    // az utolsó pont a @ után legyen
+    bool pontHatrebb = szoveg.LastIndexOf('.') > szoveg.IndexOf('@');
+
+    // csak betű, számjegy, @, _ és . lehet benne
+    bool joKarakterek = true;
+    foreach (char c in szoveg)
+    {
+        if (!char.IsLetterOrDigit(c) && c != '@' && c != '_' && c != '.')
+        {
+            joKarakterek = false;
+        }
+    }
+
+    bool megfelelE = (vanKukac && vanPont && pontHatrebb && joKarakterek);
     return megfelelE;
 }
 
