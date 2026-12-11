@@ -59,6 +59,14 @@
                             
                             <StackPanel>
                                 <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,5">
+                                    <TextBlock Text="Thirst" Foreground="White" FontSize="18" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding ActivePet.Thirst, StringFormat='{}{0}%'}" Foreground="White" FontSize="16" Opacity="0.8"/>
+                                </Grid>
+                                <ProgressBar Value="{Binding ActivePet.Thirst}" Minimum="0" Maximum="100" Height="25" Foreground="#219ebc" Background="#10ffffff"/>
+                            </StackPanel>
+                            
+                            <StackPanel>
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,5">
                                     <TextBlock Text="Happiness" Foreground="White" FontSize="18" FontWeight="SemiBold"/>
                                     <TextBlock Grid.Column="1" Text="{Binding ActivePet.Happiness, StringFormat='{}{0}%'}" Foreground="White" FontSize="16" Opacity="0.8"/>
                                 </Grid>
@@ -81,9 +89,24 @@
                                 Opacity="{Binding ActivePet.FoodStock, Converter={StaticResource FoodStockToOpacityConverter}}"
                                 Background="#fb8500" Foreground="White" FontWeight="Black" Width="140" Height="50"
                                 HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CornerRadius="10" FontSize="20"/>
-                        <Button Content="HEAL" Command="{Binding HealPetCommand}" IsEnabled="{Binding ActivePet.IsAlive}"
-                                Background="#e63946" Foreground="White" FontWeight="Black" Width="140" Height="50"
+                        <Button Content="DRINK" Command="{Binding DrinkPetCommand}" IsEnabled="{Binding ActivePet.IsAlive}"
+                                Background="#219ebc" Foreground="White" FontWeight="Black" Width="140" Height="50"
                                 HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CornerRadius="10" FontSize="20"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="8" HorizontalAlignment="Center">
+                        <TextBlock Text="Medicine (pills)" Foreground="#023047" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+                            <Button Content="1" Command="{Binding GiveMedicineCommand}" CommandParameter="1" IsEnabled="{Binding ActivePet.IsAlive}"
+                                    Background="#e63946" Foreground="White" FontWeight="Black" Width="90" Height="45"
+                                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CornerRadius="10" FontSize="18"/>
+                            <Button Content="2" Command="{Binding GiveMedicineCommand}" CommandParameter="2" IsEnabled="{Binding ActivePet.IsAlive}"
+                                    Background="#e63946" Foreground="White" FontWeight="Black" Width="90" Height="45"
+                                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CornerRadius="10" FontSize="18"/>
+                            <Button Content="3" Command="{Binding GiveMedicineCommand}" CommandParameter="3" IsEnabled="{Binding ActivePet.IsAlive}"
+                                    Background="#e63946" Foreground="White" FontWeight="Black" Width="90" Height="45"
+                                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CornerRadius="10" FontSize="18"/>
+                        </StackPanel>
                     </StackPanel>
                 </StackPanel>
             </Grid>

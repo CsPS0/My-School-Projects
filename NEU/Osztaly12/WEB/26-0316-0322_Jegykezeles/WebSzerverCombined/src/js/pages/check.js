@@ -1,4 +1,4 @@
-import { GetTicket } from '../utils/tickets.js';
+import { getTicket } from '../utils/tickets.js';
 
 const typeText = {
     single: 'Menetjegy',
@@ -10,7 +10,7 @@ const ticketId = new URLSearchParams(location.search).get('ticketId');
 const fillData = async () => {
     if (!ticketId) return;
 
-    const ticket = await GetTicket(ticketId);
+    const ticket = await getTicket(ticketId);
     if (!ticket) return;
 
     document.getElementById('from').textContent = ticket.from.toUpperCase();
@@ -20,7 +20,7 @@ const fillData = async () => {
     document.getElementById('type').textContent = typeText[ticket.type].toUpperCase();
 
     const today = new Date().toISOString().substring(0, 10);
-    const isValid = ticket.valid >= today;
+    const isValid = ticket.valid === today;
     const isValidEl = document.getElementById('is-valid');
 
     if (isValid) {

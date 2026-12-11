@@ -36,7 +36,18 @@
 
 ---
 
-## 3. Elfogadási Kritériumok
+## 3. Automatikus Egységtesztek
+A `src/app/RusztikusAdmin.Tests` projekt a `ValidationService` szabályait ellenőrzi (név, email, telefonszám, dátum, vendégszám, asztalszám, étlap név és ár).
+
+- Futtatás: `dotnet test RusztikusAdmin.slnx` a `src/app` mappából.
+- Eredmény (2026-12-11): 23/23 sikeres.
+- Talált hiba: asztalszám nélküli (`TableNumber = null`) foglalás átment a validáción. Javítva: a hiányzó asztalszám is hibát ad.
+
+A fenti 1.1-1.4 pontok kézi (felületi és hálózati) tesztek, ezek még nincsenek elvégezve.
+
+---
+
+## 4. Elfogadási Kritériumok
 - Minden API végpont helyesen válaszol.
 - Az adminisztrátor nem tudja törölni önmagát.
 - A rendszer stabilan működik Wi-Fi hotspoton keresztül is.

@@ -22,12 +22,12 @@ Az AvaloniaUI alapú asztali alkalmazás, amely az MVVM mintát követi.
 
 ### 2. tamagotchiLib (Mag Logika)
 Egy tiszta C# osztálykönyvtár, amely független a felhasználói felülettől.
-- **`Pet.cs`**: Az absztrakt alaposztály, amely tartalmazza az életerő, éhség és boldogság számításának matematikai logikáját.
+- **`Pet.cs`**: Az absztrakt alaposztály, amely tartalmazza az életerő, éhség, szomjúság és boldogság számításának matematikai logikáját, valamint a gyógyszeradagolást (`GiveMedicine`, `MedicineResult`). A betegség súlyossága (`SicknessSeverity`, 1-3) egyben a helyes tablettaszám.
 - **`PetSaveManager.cs`**: A perzisztenciáért felelős. Kezeli a JSON szerializációt és a fájlrendszerbe történő mentést/betöltést.
 - **`PetSaveData.cs`**: Egy egyszerű adatátviteli objektum (DTO), amely csak a mentéshez szükséges mezőket tartalmazza.
 
 ### 3. tamagotchiLib.Tests (Egységtesztek)
-MSTest alapú tesztprojekt, amely a játékszabályok helyességét ellenőrzi (pl. éhen hal-e a pet, megfelelően gyógyul-e a betegség).
+MSTest alapú tesztprojekt, amely a játékszabályok helyességét ellenőrzi (pl. éhen hal-e a pet, megfelelően gyógyul-e a betegség). A tesztelési terv: [Tesztelesi-terv.md](Tesztelesi-terv.md), az eredmények: [Tesztelesi-jegyzokonyv.md](Tesztelesi-jegyzokonyv.md).
 
 ## Implementált Megoldások
 - **MVVM:** Source Generators használata a `CommunityToolkit.Mvvm` csomaggal (ObservableProperty, RelayCommand).
@@ -37,7 +37,8 @@ MSTest alapú tesztprojekt, amely a játékszabályok helyességét ellenőrzi (
 - **Tray System:** Az alkalmazás bezárás helyett tálcára minimalizálódik (Cross-platform támogatással).
 - **Safe Asset Loading:** Dinamikus képbetöltés fallback logikával (PNG/JPG támogatás).
 - **Responsive Scaling:** `Viewbox` és `ResolutionScaling` a konzisztens megjelenítéshez.
-- **Sickness Mechanic:** Véletlenszerű állapotromlás és vizuális jelzés.
+- **Sickness Mechanic:** Véletlenszerű állapotromlás és vizuális jelzés. Gyógyítás csak a súlyosságnak megfelelő gyógyszeradaggal lehetséges, a rossz adag halálos.
+- **Thirst Mechanic:** Az éhséghez hasonlóan csökkenő szomjúság-érték; 0-nál az egészség csökken.
 - **Save/Load System:** JSON-alapú Pet mentés és betöltés, amely figyelembe veszi a kikapcsolt állapotban eltelt időt is.
 
 ## Következő Lépések

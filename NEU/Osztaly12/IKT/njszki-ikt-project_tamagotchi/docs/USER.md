@@ -7,7 +7,8 @@ Gondoskodj a választott karakteredről, tartsd magasan az értékeit, keress p�
 - **Karakterválasztás:** A főképernyőn választhatsz Csongor és Dávid közül.
 - **Etetés (Feed):** Növeli a jóllakottságot (Hunger bar).
 - **Játék (Play):** Növeli a boldogságot (Happiness bar).
-- **Gyógyítás (Heal):** Visszaállítja az egészséget és meggyógyítja a betegséget.
+- **Itatás (Drink):** Növeli a szomjúság-jelzőt (Thirst bar).
+- **Gyógyszer (Medicine 1/2/3):** Beteg karakternek 1, 2 vagy 3 tablettát adhatsz. Csak a helyes adag gyógyít, a rossz adag megöli a karaktert.
 - **Shop (Bolt):** Ruhák vásárlása Csongor számára.
 - **Games (Játékok):** Mini-játékok indítása.
 - **Settings:** Ablakmódok és felbontás állítása.
@@ -15,8 +16,22 @@ Gondoskodj a választott karakteredről, tartsd magasan az értékeit, keress p�
 ## Állapotjelzők
 - **Hunger (Éhség):** Ha eléri a 0-t, a karakter élete fog csökkenni.
 - **Happiness (Boldogság):** Játékkal tartható szinten.
-- **Health (Egészség):** Az éhség elhanyagolása vagy betegség esetén csökken. Ha 0, a karakter elpusztul.
+- **Thirst (Szomjúság):** Folyamatosan csökken. Ha eléri a 0-t, a karakter élete fog csökkenni (az éhségtől függetlenül).
+- **Health (Egészség):** Az éhség vagy a szomjúság elhanyagolása esetén csökken. Ha 0, a karakter elpusztul.
 - **Sickness (Betegség):** Véletlenszerű esemény. Ilyenkor az értékek kétszer gyorsabban csökkennek.
+
+## Gyógyszer adagolása
+Betegség esetén az állapotsor kiírja a betegség súlyosságát:
+
+| Súlyosság | Helyes adag |
+|---|---|
+| mild (enyhe) | 1 tabletta |
+| serious (komoly) | 2 tabletta |
+| severe (súlyos) | 3 tabletta |
+
+- Helyes adag: a karakter meggyógyul és +30 életet kap.
+- Túl kevés vagy túl sok tabletta: a karakter elpusztul.
+- Egészséges karakternek adott gyógyszer nem csinál semmit.
 
 ## Bolt & Öltöztetés (Csak Csongornak)
 A Boltban (Shop) különböző kiegészítőket vásárolhatsz:
@@ -39,5 +54,6 @@ A főmenüben elérhető Scoreboard mutatja a legjobb eredményeket:
 
 ## Tippek
 - Figyelj a karakter arckifejezésére! Ha éhes, szomorú vagy beteg, a kép megváltozik.
-- A **Heal** gomb kulcsfontosságú betegség esetén!
+- Betegség esetén olvasd el a súlyosságot, mielőtt gyógyszert adsz!
+- Ne feledkezz meg az itatásról: a szomjúság gyorsabban fogy, mint gondolnád.
 - A háttérben futás: Az 'X' gombbal tálcára csukható a játék. Teljes kilépés: **Main Menu -> Exit**.

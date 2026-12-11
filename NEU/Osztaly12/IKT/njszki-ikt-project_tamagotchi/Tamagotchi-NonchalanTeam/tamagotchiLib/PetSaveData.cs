@@ -18,6 +18,9 @@ namespace tamagotchiLib
         public string Name { get; set; } = string.Empty;
         public string PetType { get; set; } = string.Empty;
         public int Hunger { get; set; }
+        // Default keeps older saves (without thirst) playable.
+        public int Thirst { get; set; } = 100;
+        public int SicknessSeverity { get; set; }
         public int Happiness { get; set; }
         public int Health { get; set; }
         public int Age { get; set; }
@@ -43,6 +46,8 @@ namespace tamagotchiLib
                 Name = pet.Name,
                 PetType = pet.PetType,
                 Hunger = pet.Hunger,
+                Thirst = pet.Thirst,
+                SicknessSeverity = pet.SicknessSeverity,
                 Happiness = pet.Happiness,
                 Health = pet.Health,
                 Age = pet.Age,
@@ -76,7 +81,12 @@ namespace tamagotchiLib
             pet.Health = Health;
             pet.Age = Age;
             pet.IsAlive = IsAlive;
+            pet.Thirst = Thirst;
             pet.IsSick = IsSick;
+            if (IsSick && SicknessSeverity > 0)
+            {
+                pet.SicknessSeverity = SicknessSeverity;
+            }
             pet.SurvivalTime = SurvivalTime;
             pet.DiedWithPride = DiedWithPride;
             pet.Money = Money;

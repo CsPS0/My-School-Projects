@@ -33,6 +33,22 @@ cd src/app/RusztikusAdmin
 dotnet run
 ```
 
+### 4. Szerver Dockerben (opcionális)
+A `src/Dockerfile` a szervert és a weboldalt egy képbe csomagolja. A buildet a `src` mappából kell indítani, mert a szerver a `../website` mappát szolgálja ki.
+```bash
+cd src
+docker build -t betteradmin-server .
+docker run -d -p 3000:3000 -v betteradmin-data:/app/server/data betteradmin-server
+```
+A volume nélkül a foglalások és a felhasználók a konténer törlésekor elvesznek.
+
+### 5. Egységtesztek
+A `ValidationService` (foglalás és étlap validáció) MSTest tesztjei:
+```bash
+cd src/app
+dotnet test RusztikusAdmin.slnx
+```
+
 ---
 
 ## Bemutató Iskolai Hálózaton / Hotspoton

@@ -51,11 +51,11 @@ namespace Tamagotchi_NonchalanTeam.ViewModels
                 {
                     expression = "beteg";
                 }
-                else if (ActivePet.Hunger < 10 && ActivePet.Hunger < ActivePet.Happiness)
+                else if (Math.Min(ActivePet.Hunger, ActivePet.Thirst) < 10 && Math.Min(ActivePet.Hunger, ActivePet.Thirst) < ActivePet.Happiness)
                 {
                     expression = "ehes";
                 }
-                else if (ActivePet.Hunger > 80 && ActivePet.Happiness > 80)
+                else if (ActivePet.Hunger > 80 && ActivePet.Thirst > 80 && ActivePet.Happiness > 80)
                 {
                     expression = "boldog";
                 }
@@ -131,7 +131,7 @@ namespace Tamagotchi_NonchalanTeam.ViewModels
 
             if (ActivePet.IsSick)
             {
-                StatusMessage = $"{ActivePet.Name} is sick! You need to work harder! Heal them quickly!";
+                StatusMessage = $"{ActivePet.Name} has a {ActivePet.SicknessLevel} illness! Give the right dose of medicine!";
                 return;
             }
 
@@ -161,10 +161,40 @@ namespace Tamagotchi_NonchalanTeam.ViewModels
         }
 
         [RelayCommand]
-        private void HealPet()
+        private void DrinkPet()
         {
-            ActivePet.Heal();
+            ActivePet.Drink();
             UpdateStatusMessage();
+        }
+
+        [RelayCommand]
+        private void GiveMedicine(string dose)
+        {
+            var result = ActivePet.GiveMedicine(int.Parse(dose));
+            switch (result)
+            {
+                case MedicineResult.NotSick:
+                    StatusMessage = $"{ActivePet.Name} is not sick, no medicine needed.";
+                    break;
+                case MedicineResult.Overdose:
+                    StatusMessage = $"Overdose! {ActivePet.Name} has passed away...";
+                    break;
+                case MedicineResult.Underdose:
+                    StatusMessage = $"The dose was too weak! {ActivePet.Name} has passed away...";
+                    break;
+                default:
+                    UpdateStatusMessage();
+                    break;
+            }
+            OnPropertyChanged(nameof(ActivePetImage));
+
+            if (!ActivePet.IsAlive)
+            {
+                // Stop here so the next tick does not overwrite the overdose/underdose message.
+                _gameTimer?.Stop();
+                string safeName = string.Join("_", ActivePet.Name.Split(Path.GetInvalidFileNameChars()));
+                PetSaveManager.SavePet(ActivePet, $"{safeName}.json");
+            }
         }
 
         [RelayCommand]

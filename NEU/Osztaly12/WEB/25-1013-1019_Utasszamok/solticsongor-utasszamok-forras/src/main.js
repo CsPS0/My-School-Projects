@@ -51,7 +51,11 @@ function passengerStats() {
 
         const sumElement = document.querySelector(`#sum-${lineId}`);
         if (sumElement) {
-            sumElement.innerHTML = `Összesen: ${totalPassengers}<br>Átlagos utascsere: ${averageBoarded}`;
+            sumElement.innerHTML = '';
+            sumElement.append(
+                createSpan(`Összesen: ${totalPassengers}`),
+                createSpan(`Átlagos utascsere: ${averageBoarded}`),
+            );
         }
     }
 }

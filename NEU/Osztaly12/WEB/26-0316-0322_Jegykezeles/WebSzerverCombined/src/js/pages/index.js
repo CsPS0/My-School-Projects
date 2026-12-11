@@ -1,4 +1,4 @@
-import { GetTickets, CreateTicket } from '../utils/tickets.js';
+import { getTickets, createTicket } from '../utils/tickets.js';
 
 const ticketsContainer = document.getElementById('tickets');
 const newTicketBtn = document.getElementById('new-ticket');
@@ -10,28 +10,21 @@ const closeNewTicketModalBtn = document.getElementById('close-new-ticket-modal')
 const printViewBtn = document.getElementById('print-view');
 const checkValidityBtn = document.getElementById('check-validity');
 
-let cardTemplate = '';
-
-const loadTemplate = async () => {
-    const response = await fetch('/card.html');
-    cardTemplate = await response.text();
-};
+const cardTemplate = document.getElementById('card-template');
 
 const renderTickets = async () => {
-    const tickets = await GetTickets();
+    const tickets = await getTickets();
     const today = new Date().toISOString().substring(0, 10);
     ticketsContainer.innerHTML = '';
 
     tickets.forEach(ticket => {
-        const div = document.createElement('div');
-        div.innerHTML = cardTemplate;
-        const card = div.firstElementChild;
+        const card = cardTemplate.content.firstElementChild.cloneNode(true);
         
         card.querySelector('.route').textContent = `${ticket.from.toUpperCase()} - ${ticket.to.toUpperCase()}`;
         card.querySelector('.via').textContent = ticket.via.toUpperCase();
         card.querySelector('.valid').textContent = ticket.valid.toUpperCase();
         
-        const isValid = ticket.valid >= today;
+        const isValid = ticket.valid === today;
         if (isValid) {
             card.className = 'p-2 rounded cursor-pointer bg-green-50 border border-green-500';
         } else {
@@ -75,7 +68,7 @@ newTicketForm.addEventListener('submit', async (e) => {
     
     data.price = Math.floor(Math.random() * 50) + 10;
     
-    const result = await CreateTicket(data);
+    const result = await createTicket(data);
     if (result) {
         newTicketModal.close();
         newTicketForm.reset();
@@ -83,5 +76,4 @@ newTicketForm.addEventListener('submit', async (e) => {
     }
 });
 
-await loadTemplate();
 await renderTickets();

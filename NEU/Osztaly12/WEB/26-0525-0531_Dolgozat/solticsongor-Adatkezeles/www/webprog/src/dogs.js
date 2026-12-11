@@ -7,8 +7,7 @@ export const dogbreeds = [
     "Németjuhász",
     "Golden retriever",
     "Bulldog",
-    "Beagle",
-    "Puli"
+    "Beagle"
 ];
 
 export async function getDogs() {

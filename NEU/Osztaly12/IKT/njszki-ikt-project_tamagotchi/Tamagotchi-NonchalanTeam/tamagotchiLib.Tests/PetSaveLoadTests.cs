@@ -49,7 +49,7 @@ namespace tamagotchiLib.Tests
 
             Assert.IsTrue(json.Contains("Csongor"));
             Assert.IsTrue(json.Contains("Hunger"));
-            Assert.IsFalse(json.Contains("Thirst"));
+            Assert.IsTrue(json.Contains("Thirst"));
         }
 
         [TestMethod]

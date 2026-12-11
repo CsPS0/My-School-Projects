@@ -30,6 +30,8 @@ classDiagram
         <<abstract>>
         +String Name
         +int Hunger
+        +int Thirst
+        +int SicknessSeverity
         +int Happiness
         +int Health
         +int Age
@@ -39,6 +41,8 @@ classDiagram
         +bool DiedWithPride
         +int Money
         +Feed()
+        +Drink()
+        +GiveMedicine(int dose) MedicineResult
         +Heal()
         +Interact() String
         +UpdateState()
@@ -65,8 +69,9 @@ classDiagram
 
     class GameViewModel {
         -Pet _activePet
-        +FeedCommand
-        +HealCommand
+        +FeedPetCommand
+        +DrinkPetCommand
+        +GiveMedicineCommand
         +PlayCommand
         +UpdateStatus()
     }

@@ -1,6 +1,6 @@
 import { BASE_URL } from './config.js';
 
-export const GetTickets = async () => {
+export const getTickets = async () => {
     const response = await fetch(`${BASE_URL}/tickets`);
     if (response.ok) {
         const json = await response.json();
@@ -9,7 +9,7 @@ export const GetTickets = async () => {
     return [];
 };
 
-export const GetTicket = async (id) => {
+export const getTicket = async (id) => {
     const response = await fetch(`${BASE_URL}/tickets/${id}`);
     if (response.ok) {
         const json = await response.json();
@@ -18,7 +18,7 @@ export const GetTicket = async (id) => {
     return null;
 };
 
-export const CreateTicket = async (data) => {
+export const createTicket = async (data) => {
     const response = await fetch(`${BASE_URL}/tickets`, {
         method: 'POST',
         headers: {

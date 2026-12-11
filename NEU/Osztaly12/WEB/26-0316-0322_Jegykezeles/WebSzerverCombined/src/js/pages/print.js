@@ -1,4 +1,4 @@
-import { GetTicket } from '../utils/tickets.js';
+import { getTicket } from '../utils/tickets.js';
 
 const typeText = {
     single: {
@@ -16,7 +16,7 @@ const ticketId = new URLSearchParams(location.search).get('ticketId');
 const fillData = async () => {
     if (!ticketId) return;
 
-    const ticket = await GetTicket(ticketId);
+    const ticket = await getTicket(ticketId);
     if (!ticket) return;
 
     document.getElementById('type-hu').textContent = typeText[ticket.type].hu.toUpperCase();

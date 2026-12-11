@@ -98,7 +98,7 @@ function first() {
     }
 }
 
-function vnh() {
+function vdnh() {
     const li = document.createElement("li");
     li.textContent = 'VDNH';
 
@@ -117,7 +117,7 @@ function coverSwap() {
         document.body.style.setProperty("--main-color", "#ce322b");
     } else {
         coverEl.setAttribute("src", "2033.jpg");
-        coverEl.setAttribute("alt", "Metró 2033 könyv borító");
+        coverEl.setAttribute("alt", "Metró 2033 könyv eredeti borító");
         document.body.style.setProperty("--main-color", "#ffcc00");
     }
 }
@@ -135,7 +135,7 @@ function visited(e) {
 function main() {
     shortEl.append(title(), episodes(), pages());
     first();
-    vnh();
+    vdnh();
 
     coverEl.addEventListener("click", coverSwap);
 

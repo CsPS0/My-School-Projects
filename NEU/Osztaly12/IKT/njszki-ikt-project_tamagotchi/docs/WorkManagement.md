@@ -16,6 +16,9 @@
 - [x] Mentés/Betöltés (JSON).
 - [x] Idő-kompenzáció (mennyi idő telt el a legutóbbi bezárás óta).
 - [x] Betegség (Sickness) mechanika.
+- [x] Szomjúság (Thirst) érték és itatás.
+- [x] Gyógyszeradagolás (rossz adag = halál).
+- [x] Üres, nem használt osztályok (MainMenu, PetScreen, PetChooseScreen) törlése.
 - [x] Pénzszerzés és költés logikája.
 
 ## Assetek & Design
@@ -28,3 +31,4 @@
 - [x] Clean Code - redundáns kommentek eltávolítása.
 - [x] Unit teszt bázis létrehozása (tamagotchiLib.Tests).
 - [x] Tesztelési dokumentáció összeállítása (DEV, USER, UML).
+- [x] Tesztelési terv és tesztelési jegyzőkönyv (docs/Tesztelesi-terv.md, docs/Tesztelesi-jegyzokonyv.md).

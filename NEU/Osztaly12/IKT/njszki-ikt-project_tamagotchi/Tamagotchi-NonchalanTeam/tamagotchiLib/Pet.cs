@@ -4,12 +4,23 @@ using System.ComponentModel;
 
 namespace tamagotchiLib
 {
+    public enum MedicineResult
+    {
+        NotSick,
+        Cured,
+        Overdose,
+        Underdose,
+        Dead,
+    }
+
     public abstract class Pet : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private string _name = string.Empty;
         private int _hunger = 100;
+        private int _thirst = 100;
+        private int _sicknessSeverity = 0;
         private int _happiness = 100;
         private int _health = 100;
         private int _age = 0;
@@ -69,6 +80,43 @@ namespace tamagotchiLib
                 }
             }
         }
+
+        public int Thirst
+        {
+            get => _thirst;
+            internal set
+            {
+                if (_thirst != value)
+                {
+                    _thirst = value;
+                    OnPropertyChanged(nameof(Thirst));
+                }
+            }
+        }
+
+        // 0 = healthy, 1 = mild, 2 = serious, 3 = severe.
+        // The correct medicine dose (number of pills) equals the severity.
+        public int SicknessSeverity
+        {
+            get => _sicknessSeverity;
+            internal set
+            {
+                if (_sicknessSeverity != value)
+                {
+                    _sicknessSeverity = value;
+                    OnPropertyChanged(nameof(SicknessSeverity));
+                    OnPropertyChanged(nameof(SicknessLevel));
+                }
+            }
+        }
+
+        public string SicknessLevel => SicknessSeverity switch
+        {
+            1 => "mild",
+            2 => "serious",
+            3 => "severe",
+            _ => "none",
+        };
 
         public int Happiness
         {
@@ -136,6 +184,7 @@ namespace tamagotchiLib
                 if (_isSick != value)
                 {
                     _isSick = value;
+                    SicknessSeverity = value ? _random.Next(1, MaxMedicineDose + 1) : 0;
                     OnPropertyChanged(nameof(IsSick));
                 }
             }
@@ -196,6 +245,8 @@ namespace tamagotchiLib
 
         public int HungerDecreaseRate { get; set; } = 2;
         public int HappinessDecreaseRate { get; set; } = 1;
+        public int ThirstDecreaseRate { get; set; } = 2;
+        public const int MaxMedicineDose = 3;
         protected bool CanGetSickRandomly { get; set; } = true;
 
         private int _ageUpdateCounter = 0;
@@ -210,6 +261,32 @@ namespace tamagotchiLib
             Hunger = Math.Min(100, Hunger + 20);
         }
 
+        public void Drink()
+        {
+            if (!IsAlive) return;
+            Thirst = Math.Min(100, Thirst + 25);
+        }
+
+        // Gives the pet the given number of pills. Only the dose that matches the
+        // sickness severity cures it; any other dose kills a sick pet.
+        public MedicineResult GiveMedicine(int dose)
+        {
+            if (!IsAlive) return MedicineResult.Dead;
+            if (!IsSick) return MedicineResult.NotSick;
+
+            if (dose == SicknessSeverity)
+            {
+                IsSick = false;
+                Health = Math.Min(100, Health + 30);
+                return MedicineResult.Cured;
+            }
+
+            Health = 0;
+            Die(false);
+            return dose > SicknessSeverity ? MedicineResult.Overdose : MedicineResult.Underdose;
+        }
+
+        // Treatment with the correct dose (used by tests and save helpers).
         public void Heal()
         {
             if (!IsAlive) return;
@@ -278,12 +355,19 @@ namespace tamagotchiLib
             }
 
             int hungerDecay = IsSick ? HungerDecreaseRate * 2 : HungerDecreaseRate;
+            int thirstDecay = IsSick ? ThirstDecreaseRate * 2 : ThirstDecreaseRate;
             int happinessDecay = IsSick ? HappinessDecreaseRate * 2 : HappinessDecreaseRate;
 
             Hunger = Math.Max(0, Hunger - hungerDecay);
+            Thirst = Math.Max(0, Thirst - thirstDecay);
             IncreaseHappiness(-(happinessDecay));
 
             if (Hunger == 0)
+            {
+                Health = Math.Max(0, Health - 5);
+            }
+
+            if (Thirst == 0)
             {
                 Health = Math.Max(0, Health - 5);
             }
@@ -310,11 +394,14 @@ namespace tamagotchiLib
             if (updates <= 0) return;
 
             int hungerDecay = IsSick ? HungerDecreaseRate * 2 : HungerDecreaseRate;
+            int thirstDecay = IsSick ? ThirstDecreaseRate * 2 : ThirstDecreaseRate;
             int happinessDecay = IsSick ? HappinessDecreaseRate * 2 : HappinessDecreaseRate;
 
             int oldHunger = Hunger;
+            int oldThirst = Thirst;
 
             Hunger = Math.Max(0, Hunger - (updates * hungerDecay));
+            Thirst = Math.Max(0, Thirst - (updates * thirstDecay));
             Happiness = Math.Max(0, Happiness - (updates * happinessDecay));
 
             if (Hunger == 0)
@@ -322,6 +409,14 @@ namespace tamagotchiLib
                 int hungerSecondsToZero = hungerDecay > 0 ? (oldHunger / hungerDecay) : int.MaxValue;
                 int healthDecaySeconds = Math.Max(0, updates - hungerSecondsToZero);
                 
+                Health = Math.Max(0, Health - (healthDecaySeconds * 5));
+            }
+
+            if (Thirst == 0)
+            {
+                int thirstSecondsToZero = thirstDecay > 0 ? (oldThirst / thirstDecay) : int.MaxValue;
+                int healthDecaySeconds = Math.Max(0, updates - thirstSecondsToZero);
+
                 Health = Math.Max(0, Health - (healthDecaySeconds * 5));
             }
 
@@ -373,6 +468,7 @@ namespace tamagotchiLib
         public CsongorPet()
         {
             HungerDecreaseRate = 1;
+            ThirstDecreaseRate = 1;
             HappinessDecreaseRate = 1;
             CanGetSickRandomly = false;
             Money = 300;
@@ -389,6 +485,7 @@ namespace tamagotchiLib
         public DavidPet()
         {
             HungerDecreaseRate = 4;
+            ThirstDecreaseRate = 3;
             HappinessDecreaseRate = 3;
             IsTutorialActive = false;
         }

@@ -5,9 +5,14 @@ export function createCard(course, isAnnual) {
   card.className = "border border-gray-200 rounded-xl shadow-md p-4 bg-white flex flex-col justify-between";
 
   const title = document.createElement("h2");
-  title.className = "text-center text-2xl font-semibold text-gray-900";
+  title.className = "text-center text-2xl font-bold text-gray-900";
   title.textContent = course.name;
   card.appendChild(title);
+
+  const description = document.createElement("p");
+  description.className = "text-center text-sm text-gray-600";
+  description.textContent = course.short_description;
+  card.appendChild(description);
 
   const contentWrapper = document.createElement("div");
 
@@ -15,7 +20,7 @@ export function createCard(course, isAnnual) {
   priceBlock.className = "flex justify-center items-end gap-2 my-4";
 
   const priceVal = document.createElement("span");
-  priceVal.className = "text-4xl font-semibold text-gray-900";
+  priceVal.className = "text-4xl font-bold text-gray-900";
 
   let finalPrice = course.price;
   if (isAnnual) {

@@ -76,7 +76,7 @@ namespace RusztikusAdmin.Services
             }
 
             // Asztalszám validáció
-            if (booking.TableNumber < 1)
+            if (booking.TableNumber is null || booking.TableNumber < 1)
             {
                 return new ValidationResult
                 {

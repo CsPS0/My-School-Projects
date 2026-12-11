@@ -21,9 +21,10 @@ const user = {
     nickname: 'Csongi',
 };
 
-const { username, nickname } = user;
-document.querySelector('#username').textContent = username;
-document.querySelector('#nickname').textContent = nickname;
+({
+    username: document.querySelector('#username').textContent,
+    nickname: document.querySelector('#nickname').textContent,
+} = user);
 
 
 function createCard({ name, artists, image, explicit }) {

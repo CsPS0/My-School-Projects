@@ -53,6 +53,7 @@ namespace tamagotchiLib.Tests
             for (int i = 0; i < 110; i++)
             {
                 _pet.UpdateState();
+                _pet.Drink();
             }
             int initialHealth = _pet.Health;
             
@@ -88,6 +89,7 @@ namespace tamagotchiLib.Tests
             for (int i = 0; i < 110; i++)
             {
                 _pet.UpdateState();
+                _pet.Drink();
             }
             
             int healthBefore = _pet.Health;
@@ -180,6 +182,7 @@ namespace tamagotchiLib.Tests
             for (int i = 0; i < 110; i++)
             {
                 _pet.UpdateState();
+                _pet.Drink();
             }
 
             int health = _pet.Health;
@@ -281,44 +284,23 @@ namespace tamagotchiLib.Tests
         {
             
             
-            for (int i = 0; i < 1000; i++)
-            {
-                _pet.UpdateState();
-                
-                if (_pet.Hunger < 80) _pet.Feed();
-                if (_pet.Health < 80) _pet.Heal();
-                if (_pet.IsSick) _pet.Heal();
-            }
-            
-            
-            if (_pet.Age >= 10)
-            {
-                string action = _pet.Interact();
-                Assert.AreEqual("Party", action);
-            }
+            _pet.Age = 10;
+
+            string action = _pet.Interact();
+            Assert.AreEqual("Party", action);
         }
 
         [TestMethod]
         public void Interact_GrownPet_IncreasesHappinessByTwentyFive()
         {
             
-            for (int i = 0; i < 1000; i++)
-            {
-                _pet.UpdateState();
-                if (_pet.Hunger < 80) _pet.Feed();
-                if (_pet.Health < 80) _pet.Heal();
-                if (_pet.IsSick) _pet.Heal();
-            }
-            
-            
-            if (_pet.Age >= 10)
-            {
-                _pet.IncreaseHappiness(-75); 
-                int initialHappiness = _pet.Happiness;
-                _pet.Interact();
-                
-                Assert.AreEqual(initialHappiness + 25, _pet.Happiness);
-            }
+            _pet.Age = 10;
+
+            _pet.IncreaseHappiness(-75);
+            int initialHappiness = _pet.Happiness;
+            _pet.Interact();
+
+            Assert.AreEqual(initialHappiness + 25, _pet.Happiness);
         }
 
         [TestMethod]

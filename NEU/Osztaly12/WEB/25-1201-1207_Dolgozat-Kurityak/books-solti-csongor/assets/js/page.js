@@ -28,7 +28,11 @@ function createBadgeRow(book) {
     }
 
     if (book.series) {
-        badgeRow.append(createBadge({type: "series", content: `${book.series} ${book.sequence}. könyv`,}))
+        badgeRow.append(createBadge({type: "series", content: `${book.series} - ${book.sequence}. könyv`,}))
+    }
+
+    if (book.adaptation) {
+        badgeRow.append(createBadge({type: "adaptation", content: book.adaptation}))
     }
 
     return badgeRow
@@ -77,7 +81,7 @@ function createBook(book) {
 
 function renderBooks(bookArray) {
     if (bookArray.length == 0) {
-        booksContainer.textContent = "Nincs találat..."
+        booksContainer.textContent = "Nincs találat."
     }
     else {
         booksContainer.textContent = ""

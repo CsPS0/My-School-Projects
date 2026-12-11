@@ -1,3 +1,4 @@
+import './assets/app.css';
 import { getDogs, createDog, dogbreeds } from './dogs.js';
 
 const dogsContainer = document.getElementById('dogs-container');
@@ -58,6 +59,7 @@ dogForm.addEventListener('submit', async (event) => {
         await createDog(dog);
         const dogs = await getDogs();
         displayCards(dogs);
+        dogForm.reset();
         dogDialog.close();
     } catch (error) {
         alert(error.message);

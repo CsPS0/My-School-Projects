@@ -9,7 +9,7 @@ articleEl.className = "grid";
 
 const titleEl = document.createElement("h1");
 titleEl.textContent = title;
-titleEl.className = "font-semibold uppercase text-xl text-center text-red-700 py-4";
+titleEl.className = "font-bold uppercase text-xl text-center text-red-700 py-4";
 articleEl.append(titleEl);
 
 if (null !== description) {
@@ -48,7 +48,7 @@ function createToppings() {
 
     const titleEl = document.createElement("h1");
     titleEl.textContent = "Toppings";
-    titleEl.className = "font-semibold uppercase text-xl text-center text-red-700 py-4";
+    titleEl.className = "font-bold uppercase text-xl text-center text-red-700 py-4";
 
     const ulEl = document.createElement("ul");
     ulEl.className = "flex flex-row flex-wrap justify-center gap-2";

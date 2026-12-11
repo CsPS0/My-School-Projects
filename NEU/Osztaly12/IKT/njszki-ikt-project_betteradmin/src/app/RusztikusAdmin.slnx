@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="RusztikusAdmin/RusztikusAdmin.csproj" />
+  <Project Path="RusztikusAdmin.Tests/RusztikusAdmin.Tests.csproj" />
 </Solution>
