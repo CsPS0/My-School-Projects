@@ -52,6 +52,7 @@ td:nth-child(2) {
 }
 
 .forras{
+  clear: both;
   margin: 15px 75px 0px;
   padding-top: 5px;
   border-top: 1px solid #1D1D4E;

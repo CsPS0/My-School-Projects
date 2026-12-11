@@ -1,10 +1,10 @@
-a:int = input('Írd be a téglalap A oldalának hosszát: ')
-b:int = input('Írd be a téglalap B oldalának hosszát: ')
-T:str = 'Terület'
-K:str = 'Kerület'
+a:float = float(input('Írd be a téglalap A oldalának hosszát: '))
+b:float = float(input('Írd be a téglalap B oldalának hosszát: '))
+T:float = 0
+K:float = 0
 
-T = ({a}*{b})
-K = 2*({a}*{b})
-print(T)
+T = a*b
+K = 2*(a+b)
+print(f'Terület: {T}')
 
-print(K)
+print(f'Kerület: {K}')

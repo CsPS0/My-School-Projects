@@ -4,10 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <script src="modul.py"></script>
-    <title>1.</title>
+    <title>3.</title>
 </head>
 <body>
-    
+    <h1>3. feladat – Oszthatóság</h1>
+    <p>Készíts egy <code>szamol(lista, szam)</code> függvényt, ami megszámolja, hány eleme osztható a listának a megadott számmal!</p>
+    <h2>Megoldás (module.py)</h2>
+    <pre><code>def szamol(lista, szam):
+  db = 0
+  for elem in lista:
+    if elem % szam == 0:
+      db += 1
+  return db</code></pre>
+    <h2>Példa kimenet</h2>
+    <pre class="kimenet">A listában 2 db 7-el osztható szám található.</pre>
+    <nav>
+        <a href="2.html">&laquo; Előző</a>
+        <a href="index.html">Főoldal</a>
+        <a href="4.html">Következő &raquo;</a>
+    </nav>
 </body>
 </html>

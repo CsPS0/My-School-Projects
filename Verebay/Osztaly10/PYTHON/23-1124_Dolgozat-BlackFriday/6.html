@@ -4,10 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <script src="modul.py"></script>
-    <title>1.</title>
+    <title>6.</title>
 </head>
 <body>
-    
+    <h1>6. feladat – Kiválogatás</h1>
+    <p>Készíts egy <code>kigyolese(lista)</code> függvényt, ami kiválogatja a lista 5-tel osztható elemeit, és rendezve adja vissza őket!</p>
+    <h2>Megoldás (module.py)</h2>
+    <pre><code>def kigyolese(lista):
+  uj_lista = []
+  for elem in lista:
+    if elem % 5 == 0:
+      uj_lista.append(elem)
+  uj_lista.sort()
+  return uj_lista</code></pre>
+    <h2>Példa kimenet</h2>
+    <pre class="kimenet">[5, 15, 15, 15, 50, 70, 85]</pre>
+    <nav>
+        <a href="5.html">&laquo; Előző</a>
+        <a href="index.html">Főoldal</a>
+        
+    </nav>
 </body>
 </html>

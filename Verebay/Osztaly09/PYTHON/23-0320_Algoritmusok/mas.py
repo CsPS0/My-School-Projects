@@ -14,7 +14,8 @@ print(nevek[5])
 nevek[3] = 'Bernadett'
 
 print(nevek)
-print(nevek [99])
+# print(nevek[99])  # IndexError lenne: a listának csak 11 eleme van
+print(nevek[-1])
 
 
 lista_hossza:int = len(nevek)
@@ -34,7 +35,7 @@ print(nevek)
 szamok.sort()
 print(szamok)
 
-nevek.remove('Zsuzsa')
+nevek.remove('Bernadett')
 print(nevek)
 
 nevek.insert(0, 'Furujás')

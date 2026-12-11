@@ -6,4 +6,6 @@ while szam % 10 != 0:
 print(f'számok összege: {osszeg}')
 
 while True: 
-    szam:int = int(input('Írj be egy számot: '))
+    szam:int = int(input('Írj be egy számot (0 = vége): '))
+    if szam == 0: break
+    print(f'a szám kétszerese: {szam*2}')

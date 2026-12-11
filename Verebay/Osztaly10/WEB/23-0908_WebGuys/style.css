@@ -1,5 +1,7 @@
 .banner-container{
     margin: 0 auto;
+    max-width: 400px;
+    text-align: center;
 }
 
 .banner-mister-biszt{
@@ -17,4 +19,24 @@
     max-width: 500px;
     display: flex;
     justify-content: space-between;
+}
+
+.first-child h1{
+    margin: 10px 0;
+}
+
+.second-child p{
+    margin: 0 0 10px;
+}
+
+.links a{
+    color: white;
+    text-decoration: none;
+    padding: 5px 10px;
+    display: block;
+}
+
+.content{
+    max-width: 500px;
+    margin: 20px auto;
 }

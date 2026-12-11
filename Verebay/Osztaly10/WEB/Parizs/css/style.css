@@ -1,4 +1,4 @@
-p {
+body {
     text-align: justify;
 }
 
@@ -56,7 +56,7 @@ section{
 }
 
 section h3 {
-    text-transform: lowercase;
+    font-variant: small-caps;
 }
 
 section img{
@@ -71,8 +71,15 @@ section img{
     }
 }
 
-@media screen {
-    
+@media screen and (max-width: 576px) {
+    header div p{
+        display: none;
+    }
+
+    section img{
+        width: 100%;
+        margin-bottom: 10px;
+    }
 }
 
 .balkep {

@@ -4,10 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <script src="modul.py"></script>
-    <title>1.</title>
+    <title>4.</title>
 </head>
 <body>
-    
+    <h1>4. feladat – Osztályzat szövegesen</h1>
+    <p>Készíts egy <code>osztalyzat_szoveg(osztalyzat)</code> függvényt, ami az 1–5 közötti osztályzatot szövegesen adja vissza!</p>
+    <h2>Megoldás (module.py)</h2>
+    <pre><code>def osztalyzat_szoveg(osztalyzat):
+  if osztalyzat == 1:
+    return "elégtelen"
+  elif osztalyzat == 2:
+    return "elégséges"
+  elif osztalyzat == 3:
+    return "közepes"
+  elif osztalyzat == 4:
+    return "jó"
+  elif osztalyzat == 5:
+    return "jeles"
+  else:
+    return "Nem jó bazzz"</code></pre>
+    <h2>Példa kimenet</h2>
+    <pre class="kimenet">Adj meg egy osztályzatot!4
+Az osztályzatod: jó</pre>
+    <nav>
+        <a href="3.html">&laquo; Előző</a>
+        <a href="index.html">Főoldal</a>
+        <a href="5.html">Következő &raquo;</a>
+    </nav>
 </body>
 </html>

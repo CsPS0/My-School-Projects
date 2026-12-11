@@ -18,13 +18,13 @@ print("Az 5 ember átlagmagassága:", atlag_magassag, "cm")
 
 #d feladat
 
+eredeti_nevek = nevek.copy()
 nevek.sort()
 print(nevek)
 
 #e feladat
 
-max_magasssag = max(magassagok)
-print("A legmagasabb ember", max_magasssag, "cm magas.")
-
-magassagok.sort()
-print("Az emberek magasság szerint növekvő sorrendben:", nevek)
+emberek = sorted(zip(magassagok, eredeti_nevek))
+legmagasabb = emberek[-1]
+print("A legmagasabb ember", legmagasabb[1] + ",", legmagasabb[0], "cm magas.")
+print("Az emberek magasság szerint növekvő sorrendben:", [nev for magassag, nev in emberek])

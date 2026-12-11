@@ -7,7 +7,7 @@ if nev == 'Zoli' and valasz == 'igen':
 else: print('kinemszarjale')
 
 #többágú szelekció
-hm:int = int(input)('hány fok van odakint?:')
+hm:int = int(input('hány fok van odakint?:'))
 
 if hm < 15:
     print('vegyél sapkát, mert anyukád fázik!')
@@ -16,3 +16,6 @@ elif hm > 27:
 else: print('oksa')
 
 # ciklus (literáció)
+
+for i in range(1, 6):
+    print(f'{i}. kör')

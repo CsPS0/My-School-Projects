@@ -1,9 +1,11 @@
 import random
 
 #list = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-n = random.randint
-eredmeny:float = input('ird be a megoldásnak az eredményét: ')
-adas:float = input('A számot amit megadtál, most annak ad meg az összeszámolását: ')
+n:int = random.randint(1, 22)
+m:int = random.randint(1, 22)
+eredmeny:int = int(input(f'{n} + {m} = ? ird be a megoldásnak az eredményét: '))
 
-if n == (1, 22):
-    print(adas)
+if eredmeny == n + m:
+    print('Helyes!')
+else:
+    print(f'Nem jó, a helyes eredmény: {n + m}')

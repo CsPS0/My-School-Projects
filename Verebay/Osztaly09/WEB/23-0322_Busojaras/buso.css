@@ -5,7 +5,7 @@ body {
 	max-width: 1000px;
 	text-align: justify;
 	color: #522F00;
-	background-color: #FFEBD0;
+	background-color: #FFF5E8;
 }
 
 p:first-letter {
@@ -19,7 +19,7 @@ header {
 	height: 250px; 
 }
 
-h1{
+h1, h2{
 	color: #B16400;
 }
 
@@ -29,11 +29,16 @@ img {
 	padding: 5px;
 	margin: 5px 15px;
 	width: 15em; 
+	min-width: 300px;
 	background-color: white;
 }
 
 .balra {
 	float: left;
+}
+
+.jobbra {
+	float: right;
 }
 
 
@@ -55,11 +60,6 @@ footer{
 	padding-top: 20px;
 	margin-bottom: 0px;
 	font-size: 0.8em;
-}
-
-a {
-	text-transform: uppercase;
-	text-decoration: none;
 }
 
 @media screen and (max-width:600px) {

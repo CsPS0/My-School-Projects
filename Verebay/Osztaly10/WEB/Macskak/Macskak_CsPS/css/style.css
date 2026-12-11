@@ -92,6 +92,8 @@ h3{
 }
 
 .content-box{
+    position: relative;
+    display: flow-root;
     background-color: #8A2BE1;
     color: white;
     border: 1px black solid;
@@ -106,6 +108,8 @@ h3{
 }
 
 .content-box2{
+    position: relative;
+    display: flow-root;
     background-color: #8A2BE1;
     color: white;
     border: 1px black solid;
@@ -183,8 +187,20 @@ body.scrollable .back-to-top {
         display: none;
     }
 
+    .felso-kep {
+        background-color: #E0D9F7;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
     .text-overlay {
-        max-width: 80%;
+        position: static;
+        transform: none;
+        max-width: 100%;
+    }
+
+    .navbar {
+        max-width: 100%;
     }
 
     .macska-kep-bal,
@@ -200,6 +216,7 @@ body.scrollable .back-to-top {
     .content-box,
     .content-box2 {
         padding: 10px;
+        padding-bottom: 60px;
         min-height: 250px;
     }
 
@@ -217,14 +234,23 @@ body.scrollable .back-to-top {
 }
 
 @media (max-width: 576px) {
+    body {
+        padding: 10px;
+    }
+
     .content-box,
     .content-box2 {
-        padding: 5px;
+        padding: 10px;
+        padding-bottom: 60px;
         min-height: 200px;
     }
 
     .content-box img,
     .content-box2 img {
-        width: 100px;
+        float: none;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto 10px;
+        padding-bottom: 0;
     }
 }

@@ -17,6 +17,12 @@ header .logo{
     font-weight: 700;
 }
 
+header .logo img{
+    height: 70px;
+    width: auto;
+    display: block;
+}
+
 header .menu{
     float: right;
 }

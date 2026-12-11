@@ -4,10 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <script src="modul.py"></script>
-    <title>1.</title>
+    <title>2.</title>
 </head>
 <body>
-    
+    <h1>2. feladat – Lista kiírása</h1>
+    <p>Készíts egy <code>kiir_lista(lista)</code> eljárást, ami a lista elemeit soronként 5 elemmel írja ki!</p>
+    <h2>Megoldás (module.py)</h2>
+    <pre><code>def kiir_lista(lista):
+  for i in range(len(lista)):
+    if i % 5 == 0:
+      print()
+    print(lista[i], end=" ")</code></pre>
+    <h2>Példa kimenet</h2>
+    <pre class="kimenet">42 17 88 35 70
+11 63 29 94 56</pre>
+    <nav>
+        <a href="1.html">&laquo; Előző</a>
+        <a href="index.html">Főoldal</a>
+        <a href="3.html">Következő &raquo;</a>
+    </nav>
 </body>
 </html>

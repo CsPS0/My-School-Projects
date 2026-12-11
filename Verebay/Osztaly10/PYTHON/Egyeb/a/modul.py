@@ -1,11 +1,11 @@
 from random import randint
 
 def get_rnd_list(
-            lenght:int, max:int, min:int
+            lenght:int, min:int, max:int
     ) -> list[int]:
         lst:list[int] = []
         for _ in range(lenght):
-                rndnum:int = (randint(min:int, max:int))
+                rndnum:int = (randint(min, max))
                 lst.append(rndnum)
         return lst
 
@@ -16,12 +16,12 @@ def get_even_count(
         for e in numbers:
                 if e % 2 == 0:
                         count += 1
-                return count
+        return count
 
 def print_table_view(
             numbers:list[int]
     ) -> None:
         for i in range(len(numbers)):
-                print(f'{numbers[i]:>2}', end='')
+                print(f'{numbers[i]:>3}', end='')
                 if (i+1) % 10 == 0:
                         print(end='\n')

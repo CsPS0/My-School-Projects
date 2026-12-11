@@ -1,12 +1,14 @@
+from random import randint
+
 # meg kell adnunk tippeket [5db, különböző, 1-90]
 #
 
 
 
-tippek:list[str] = []
+tippek:list[int] = []
 ssz:int = 1
 while len(tippek) < 5:
-    tipp:int = int(input(f'kérem a(z) {assz}. tippet: '))
+    tipp:int = int(input(f'kérem a(z) {ssz}. tippet: '))
     if tipp not in tippek and 1 <= tipp <= 90:
         ssz += 1
         tippek.append(tipp)
@@ -15,7 +17,7 @@ while len(tippek) < 5:
         
 nyeroszamok:list[int] = []
 while len(nyeroszamok) < 5:
-    tipp:int = randint(1, 90)
+    nyszam:int = randint(1, 90)
     if nyszam not in nyeroszamok:
         nyeroszamok.append(nyszam)
         
@@ -28,3 +30,4 @@ tippek.sort()
 nyeroszamok.sort()
 print(f'tippek: {tippek}')
 print(f'nyeroszamok: {nyeroszamok}')
+print(f'találatok száma: {talalatok}')

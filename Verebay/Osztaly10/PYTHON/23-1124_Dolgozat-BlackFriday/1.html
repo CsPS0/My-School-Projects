@@ -4,10 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <script src="modul.py"></script>
     <title>1.</title>
 </head>
 <body>
-    
+    <h1>1. feladat – Véletlen lista</h1>
+    <p>Készíts egy <code>veletlen_lista(meret)</code> függvényt, ami a megadott méretű, 10 és 99 közötti véletlen egész számokból álló listát ad vissza!</p>
+    <h2>Megoldás (module.py)</h2>
+    <pre><code>def veletlen_lista(meret):
+  lista = []
+  for _ in range(meret):
+    lista.append(random.randint(10, 99))
+  return lista</code></pre>
+    <h2>Példa kimenet</h2>
+    <pre class="kimenet">[42, 17, 88, 35, 70, 11, 63, 29, 94, 56]</pre>
+    <nav>
+        
+        <a href="index.html">Főoldal</a>
+        <a href="2.html">Következő &raquo;</a>
+    </nav>
 </body>
 </html>

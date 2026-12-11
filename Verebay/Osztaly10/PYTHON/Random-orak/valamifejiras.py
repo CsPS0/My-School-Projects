@@ -6,3 +6,6 @@ def fej_vagy_iras():
         print("Fej")
     else:
         print("Írás")
+
+
+fej_vagy_iras()

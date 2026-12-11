@@ -1,0 +1,17 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+header {
+    border-bottom: 2px solid #333;
+    margin-bottom: 20px;
+}
+
+code {
+    background-color: #ddd;
+    padding: 2px 4px;
+}
