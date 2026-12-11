@@ -1,6 +1,6 @@
 ﻿namespace solticsongor_Lift
 {
-    internal class Lift
+    internal class Lift : IMozog
     {
         public static readonly Random random = new Random();
         public readonly int maxEmelet;
@@ -16,12 +16,12 @@
         {
             if (random.Next(1, 101) == 1)
             {
-                throw new Exception("A lift elromlott! Bocsi.");
+                throw new Exception("A lift elromlott");
             }
 
             if (aktualisEmelet == 1)
             {
-                throw new Exception("A lift már így is a földszinten van...");
+                throw new HibasIranyException("A lift már így is a legalsó emeleten van, nem mehet lejjebb!");
             }
             aktualisEmelet--;
         }
@@ -30,19 +30,19 @@
         {
             if (random.Next(1, 101) == 1)
             {
-                throw new Exception("A lift elromlott! Bocsi.");
+                throw new Exception("A lift elromlott");
             }
 
             if (aktualisEmelet == maxEmelet)
             {
-                throw new Exception($"A lift már így is a {maxEmelet}. emeleten van.");
+                throw new HibasIranyException($"A lift már így is a legfelső ({maxEmelet}.) emeleten van, nem mehet feljebb!");
             }
-                aktualisEmelet++;
-            }
-            
+            aktualisEmelet++;
+        }
+
         public override string ToString()
         {
-            return $"A lift a(z) {aktualisEmelet}. emeleten van.";
+            return $"A lift a(z) {aktualisEmelet}. emeleten van ({maxEmelet} emeletes).";
         }
     }
 }

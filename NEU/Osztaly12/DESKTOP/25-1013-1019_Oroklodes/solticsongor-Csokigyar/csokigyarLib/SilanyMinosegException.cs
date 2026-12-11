@@ -2,7 +2,7 @@
 {
     public class SilanyMinosegException : Exception
     {
-        public SilanyMinosegException() : base("Nem igazi csokoládé!")
+        public SilanyMinosegException() : base("Nem igazi csoki!")
         {
             // ha nem megy, hát nem megy
         }

@@ -1,6 +1,6 @@
 namespace dobozokLib
 {
-    public class ValogatasDoboz : TeasDoboz
+    public sealed class ValogatasDoboz : TeasDoboz
     {
         private Filterek osszesFilter;
         private List<Filter> tartalom;

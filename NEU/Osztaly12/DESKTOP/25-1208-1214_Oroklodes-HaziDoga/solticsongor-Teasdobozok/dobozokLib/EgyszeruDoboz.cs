@@ -1,6 +1,6 @@
 namespace dobozokLib
 {
-    public class EgyszeruDoboz : TeasDoboz
+    public sealed class EgyszeruDoboz : TeasDoboz
     {
         private Filter filter;
 

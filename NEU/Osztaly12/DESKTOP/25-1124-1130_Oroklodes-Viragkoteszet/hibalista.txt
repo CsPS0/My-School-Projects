@@ -1,2 +1,2 @@
-DolgozoID: 1, TermekID: 8
-DolgozoID: 4, TermekID: 3
+A feladathoz nincs elegendő tudása a gyakornoknak. DolgozoID: 1, TermekID: 8
+A feladathoz nincs elegendő tudása a gyakornoknak. DolgozoID: 4, TermekID: 3

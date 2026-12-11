@@ -18,7 +18,7 @@
             return Alapanyagok;
         }
 
-        public bool MegfeleloMinosegu => KakoTartalom switch
+        public virtual bool MegfeleloMinosegu => KakoTartalom switch
         {
             > 50 => true,
             >= 0 => false,

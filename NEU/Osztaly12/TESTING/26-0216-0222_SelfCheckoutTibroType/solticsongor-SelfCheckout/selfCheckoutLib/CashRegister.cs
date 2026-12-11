@@ -17,7 +17,7 @@ public class Product
     }
 }
 
-public class SelfCheckout
+public class CashRegister
 {
     private List<Product> _items = new List<Product>();
     private bool _isActive;

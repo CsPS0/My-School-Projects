@@ -8,4 +8,8 @@
         <UseWPF>true</UseWPF>
     </PropertyGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\filmekLib\filmekLib.csproj" />
+    </ItemGroup>
+
 </Project>

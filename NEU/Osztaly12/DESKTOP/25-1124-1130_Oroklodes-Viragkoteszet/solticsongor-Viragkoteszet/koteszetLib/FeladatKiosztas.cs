@@ -19,7 +19,7 @@
                 }
                 catch (HibasFeladatException ex)
                 {
-                    File.AppendAllText("hibalista.txt", $"DolgozoID: {ex.DolgozoId}, TermekID: {ex.TermekId}\n");
+                    File.AppendAllText("hibalista.txt", $"{ex.Message} DolgozoID: {ex.DolgozoId}, TermekID: {ex.TermekId}\n");
                 }
             }
         }

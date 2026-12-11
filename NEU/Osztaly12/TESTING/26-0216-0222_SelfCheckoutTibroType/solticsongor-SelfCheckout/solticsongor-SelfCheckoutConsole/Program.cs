@@ -1,6 +1,6 @@
 using selfCheckoutLib;
 
-SelfCheckout checkout = new SelfCheckout();
+CashRegister checkout = new CashRegister();
 
 bool running = true;
 while (running)

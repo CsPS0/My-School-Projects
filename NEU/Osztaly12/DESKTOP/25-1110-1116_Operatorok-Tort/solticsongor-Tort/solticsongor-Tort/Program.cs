@@ -55,6 +55,12 @@ Console.WriteLine($"Implicit konverzió double-ból: t9 = {t9}");
 int egesz = (int)new Tort(7, 2);
 Console.WriteLine($"Explicit konverzió int-be (7/2): {egesz}");
 
+egesz = (int)new Tort(5, 2);
+Console.WriteLine($"Explicit konverzió int-be (5/2): {egesz}");
+
+double valos = new Tort(3, 8);
+Console.WriteLine($"Implicit konverzió double-be (3/8): {valos}");
+
 egesz = (int)new Tort(3, 4);
 Console.WriteLine($"Explicit konverzió int-be (3/4): {egesz}");
 

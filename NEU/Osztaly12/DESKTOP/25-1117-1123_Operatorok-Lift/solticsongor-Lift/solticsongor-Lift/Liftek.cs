@@ -15,7 +15,7 @@
             {
                 if (index < 1 || index > liftek.Count)
                 {
-                    throw new ArgumentOutOfRangeException("Nincs ilyen sorszámú lift...");
+                    throw new IndexOutOfRangeException($"Nincs {index}. sorszámú lift!");
                 }
                 return liftek[index - 1];
             }

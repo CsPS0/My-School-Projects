@@ -13,6 +13,16 @@ namespace csokigyarLib.Tests
             Assert.Equal(vart, eredmeny);
         }
 
+        [Theory]
+        [InlineData(81, true)]
+        [InlineData(80, false)]
+        [InlineData(55, false)]
+        public void PremiumMegfeleloMinosegu_ShouldReturnCorrectValue(int kakao, bool vart)
+        {
+            var csoki = new PremiumCsoki("test", new string[] { }, kakao);
+            Assert.Equal(vart, csoki.MegfeleloMinosegu);
+        }
+
         [Fact]
         public void MegfeleloMinosegu_ShouldThrowException_WhenKakaoIsNegative()
         {

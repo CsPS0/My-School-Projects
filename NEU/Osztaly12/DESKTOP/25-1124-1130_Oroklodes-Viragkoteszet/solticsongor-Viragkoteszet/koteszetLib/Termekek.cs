@@ -11,7 +11,7 @@ namespace koteszetLib
             _termekek = new Dictionary<int, Termek>();
             foreach (var sor in termekekSorai)
             {
-                var termek = new Termek(sor, alapanyagokKatalogusa);
+                var termek = Termek.Parse(sor, alapanyagokKatalogusa);
                 _termekek.Add(termek.Id, termek);
             }
         }

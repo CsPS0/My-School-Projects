@@ -11,7 +11,7 @@
             this.Nevezo = 1;
         }
 
-        public static int NagyobbKozosOszto(int a, int b)
+        private static int NagyobbKozosOszto(int a, int b)
         {
             return b == 0 ? a : NagyobbKozosOszto(b, a % b);
         }
@@ -129,7 +129,9 @@
 
         public static implicit operator Tort(int n) => new Tort(n, 1);
 
-        public static explicit operator int(Tort t) => (int)Math.Round(t.TizedesTort);
+        public static explicit operator int(Tort t) => (int)Math.Round(t.TizedesTort, MidpointRounding.AwayFromZero);
+
+        public static implicit operator double(Tort t) => t.TizedesTort;
 
         public static implicit operator Tort(double d)
         {

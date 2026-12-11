@@ -46,18 +46,27 @@ try
     {
         string? elsoSor = sorok[sorIndex++];
         if (elsoSor == null) continue; //bár 0%-os az esély, azért itt van
+        string[] taglalas = elsoSor.Split(';');
+        if (taglalas.Length != 2 || !int.TryParse(taglalas[0], out int liftIndex))
+        {
+            Console.WriteLine("Hibás sor");
+            continue;
+        }
+        string irany = taglalas[1];
+
+        Lift jelenlegiLift;
         try
         {
-            string[] taglalas = elsoSor.Split(';');
-            if (taglalas.Length != 2)
-            {
-                Console.WriteLine("Hibás sor");
-                continue;
-            }
-            int liftIndex = int.Parse(taglalas[0]);
-            string irany = taglalas[1];
+            jelenlegiLift = liftek[liftIndex];
+        }
+        catch (IndexOutOfRangeException ex)
+        {
+            Console.WriteLine($"{elsoSor}: {ex.Message}");
+            continue;
+        }
 
-            Lift jelenlegiLift = liftek[liftIndex];
+        try
+        {
 
             if (irany == "fel")
             {
@@ -73,15 +82,17 @@ try
                 Console.WriteLine("Hibás sor");
                 continue;
             }
-            Console.WriteLine(jelenlegiLift);
+            Console.WriteLine($"{liftIndex}. lift: {jelenlegiLift}");
         }
-        catch (FormatException)
+        catch (HibasIranyException ex)
         {
-            Console.WriteLine("Hibás sor");
+            Console.WriteLine($"{liftIndex}. lift: {jelenlegiLift}");
+            Console.WriteLine($"\tHibás irány: {ex.Message}");
         }
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
+            Console.WriteLine($"{liftIndex}. lift: {jelenlegiLift}");
+            Console.WriteLine($"\tHiba: {ex.Message}");
         }
     }
 }

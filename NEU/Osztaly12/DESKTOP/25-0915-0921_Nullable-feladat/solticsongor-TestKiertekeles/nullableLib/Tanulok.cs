@@ -2,56 +2,60 @@ namespace nullableLib
 {
     public class Tanulok
     {
-        public List<Tanulo> Lista = new List<Tanulo>();
+        // A fájl sorrendjében: null, ha a tanuló hiányzott (";;;;;" sor)
+        public List<Tanulo?> Lista = new List<Tanulo?>();
+
+        public bool LetezikFajl { get; private set; }
+        public bool MegirtaATesztet => Lista.Count > 0;
+        public IEnumerable<Tanulo> Jelenlevok => Lista.OfType<Tanulo>();
+        public int JelenlevokSzama => Jelenlevok.Count();
+        public int HianyzokSzama => Lista.Count(t => t == null);
 
         public Tanulok(string filenev)
         {
             if (File.Exists(filenev))
             {
+                LetezikFajl = true;
                 string[] sorok = File.ReadAllLines(filenev);
                 for (int i = 1; i < sorok.Length; i++)
                 {
+                    if (string.IsNullOrWhiteSpace(sorok[i]))
+                    {
+                        continue;
+                    }
                     string[] adatok = sorok[i].Split(';');
-                    if (adatok.Length > 0 && !string.IsNullOrWhiteSpace(adatok[0]))
+                    if (string.IsNullOrWhiteSpace(adatok[0]))
+                    {
+                        Lista.Add(null);
+                    }
+                    else
                     {
                         Lista.Add(new Tanulo(sorok[i]));
                     }
                 }
             }
-
-            else
-            {
-                Console.WriteLine($"A '{filenev}' nem l�tezik, vagy nem olvashat�!");
-            }
         }
 
-        public List<Tanulo> KeresesNevvel(string nevReszlet)
+        public Tanulo? KeresesNevvel(string nev)
         {
-            List<Tanulo> talalatok = new List<Tanulo>();
-            foreach (Tanulo tanulo in Lista)
-            {
-                if (tanulo.Nev.IndexOf(nevReszlet, StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    talalatok.Add(tanulo);
-                }
-            }
-            return talalatok;
+            return Jelenlevok.FirstOrDefault(t => string.Equals(t.Nev, nev, StringComparison.OrdinalIgnoreCase));
         }
 
-        public int HanyanMindkettoCsoportban(Tanulok masikCsoport)
+        public int HanyanOldottakMeg(int feladat)
         {
-            int darab = 0;
-            foreach (Tanulo sajatTanulo in this.Lista)
-            {
-                foreach (Tanulo masikTanulo in masikCsoport.Lista)
-                {
-                    if (sajatTanulo.Nev == masikTanulo.Nev)
-                    {
-                        darab++;
-                    }
-                }
-            }
-            return darab;
+            return Jelenlevok.Count(t => t.Pontok[feladat] != null);
+        }
+
+        public double? AtlagPontszam(int feladat)
+        {
+            return Jelenlevok
+                .Where(t => t.Pontok[feladat] != null)
+                .Average(t => t.Pontok[feladat]);
+        }
+
+        public int HanyanNemAdtakBe(int feladat)
+        {
+            return Jelenlevok.Count(t => t.Pontok[feladat] == null);
         }
     }
 }

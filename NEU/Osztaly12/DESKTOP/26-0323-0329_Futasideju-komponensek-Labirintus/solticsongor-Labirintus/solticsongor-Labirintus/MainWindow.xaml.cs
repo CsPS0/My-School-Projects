@@ -2,14 +2,13 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 using System.Windows.Media;
 
 namespace solticsongor_Labirintus
 {
     public partial class MainWindow : Window
     {
-        private Border[,]? cellBorders;
+        private CheckBox[,]? cellBorders;
         private bool[,]? isWall;
         private int rows, cols;
         private bool isSolving = false;
@@ -23,7 +22,7 @@ namespace solticsongor_Labirintus
 
         private void PopulateControls()
         {
-            for (int i = 5; i <= 30; i++)
+            for (int i = 5; i <= 20; i++)
             {
                 RowsCombo.Items.Add(i);
                 ColsCombo.Items.Add(i);
@@ -130,7 +129,7 @@ namespace solticsongor_Labirintus
             MazeContainer.Children.Clear();
             MazeContainer.RowDefinitions.Clear();
             MazeContainer.ColumnDefinitions.Clear();
-            cellBorders = new Border[rows, cols];
+            cellBorders = new CheckBox[rows, cols];
 
             for (int r = 0; r < rows; r++)
                 MazeContainer.RowDefinitions.Add(new RowDefinition { Height = new GridLength(25) });
@@ -141,25 +140,24 @@ namespace solticsongor_Labirintus
             {
                 for (int c = 0; c < cols; c++)
                 {
-                    Border border = new Border
+                    CheckBox cb = new CheckBox
                     {
-                        BorderBrush = Brushes.Gray,
-                        BorderThickness = new Thickness(0.5),
-                        Background = isWall![r, c] ? Brushes.Black : Brushes.White,
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment = VerticalAlignment.Center,
+                        IsChecked = isWall![r, c],
                         Tag = new Point(r, c)
                     };
 
-                    bool isFixed = false;
-                    if (r == 0 || r == rows - 1 || c == 0 || c == cols - 1) isFixed = true;
-                    if (r == 1 && c == 0) { border.Background = Brushes.LightGreen; isFixed = true; }
-                    if (r == rows - 2 && c == cols - 1) { border.Background = Brushes.LightPink; isFixed = true; }
+                    // külső falak, bejárat és kijárat: inaktív jelölőnégyzetek
+                    bool isFixed = r == 0 || r == rows - 1 || c == 0 || c == cols - 1;
+                    cb.IsEnabled = !isFixed;
 
-                    if (!isFixed) border.MouseDown += Border_MouseDown;
+                    if (!isFixed) cb.Click += Cell_Click;
 
-                    cellBorders[r, c] = border;
-                    Grid.SetRow(border, r);
-                    Grid.SetColumn(border, c);
-                    MazeContainer.Children.Add(border);
+                    cellBorders[r, c] = cb;
+                    Grid.SetRow(cb, r);
+                    Grid.SetColumn(cb, c);
+                    MazeContainer.Children.Add(cb);
                 }
             }
         }
@@ -197,16 +195,18 @@ namespace solticsongor_Labirintus
             return false;
         }
 
-        private void Border_MouseDown(object sender, MouseButtonEventArgs e)
+        private void Cell_Click(object sender, RoutedEventArgs e)
         {
-            if (isSolving || isWall == null) return;
-            if (sender is Border b)
+            if (isWall == null) return;
+            if (sender is CheckBox cb)
             {
-                Point p = (Point)b.Tag;
-                int r = (int)p.X;
-                int c = (int)p.Y;
-                isWall[r, c] = !isWall[r, c];
-                b.Background = isWall[r, c] ? Brushes.Black : Brushes.White;
+                if (isSolving)
+                {
+                    cb.IsChecked = !cb.IsChecked;
+                    return;
+                }
+                Point p = (Point)cb.Tag;
+                isWall[(int)p.X, (int)p.Y] = cb.IsChecked == true;
             }
         }
 
@@ -277,10 +277,7 @@ namespace solticsongor_Labirintus
             {
                 for (int c = 0; c < cols; c++)
                 {
-                    if (isWall[r, c]) cellBorders[r, c].Background = Brushes.Black;
-                    else if (r == 1 && c == 0) cellBorders[r, c].Background = Brushes.LightGreen;
-                    else if (r == rows - 2 && c == cols - 1) cellBorders[r, c].Background = Brushes.LightPink;
-                    else cellBorders[r, c].Background = Brushes.White;
+                    cellBorders[r, c].ClearValue(Control.BackgroundProperty);
                 }
             }
         }
@@ -298,7 +295,7 @@ namespace solticsongor_Labirintus
                     if (r < rows - 1) sb.AppendLine();
                 }
                 File.WriteAllText($"Lab{index}.txt", sb.ToString());
-                MessageBox.Show($"Lab{index}.txt mentése sikeres!", "Mentés", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Az állomány mentése sikeres!", "Mentés", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex) { MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error); }
         }

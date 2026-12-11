@@ -7,7 +7,7 @@ namespace solticsongor_Viragkoteszet
         static void Main(string[] args)
         {
             var alapanyagokSorai = File.ReadAllLines("alapanyagok.txt").Skip(1);
-            var alapanyagok = new Katalogus(alapanyagokSorai.Select(sor => new Alapanyag(sor)));
+            var alapanyagok = new Katalogus(alapanyagokSorai.Select(sor => Alapanyag.Parse(sor)));
 
             var termekekSorai = File.ReadAllLines("termekek.txt").Skip(1);
             var termekek = new Termekek(termekekSorai, alapanyagok);

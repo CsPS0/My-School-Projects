@@ -4,14 +4,14 @@ using selfCheckoutLib;
 namespace solticsongor_SelfCheckoutUnitTest;
 
 [TestClass]
-public class SelfCheckoutTests
+public class CashRegisterTests
 {
-    private SelfCheckout _checkout = null!;
+    private CashRegister _checkout = null!;
 
     [TestInitialize]
     public void Setup()
     {
-        _checkout = new SelfCheckout();
+        _checkout = new CashRegister();
     }
 
     [TestMethod]

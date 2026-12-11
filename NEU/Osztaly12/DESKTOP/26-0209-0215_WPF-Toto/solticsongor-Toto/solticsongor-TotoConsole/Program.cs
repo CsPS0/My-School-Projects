@@ -15,8 +15,9 @@ Console.WriteLine($"3. feladat: Fordulók száma: {fordulok.Count}");
 int telitalalatosSzelvenyekSzama = fordulok.Sum(f => f.T13p1);
 Console.WriteLine($"4. feladat: Telitalálatos szelvények száma: {telitalalatosSzelvenyekSzama} db");
 
-double osszNyeremeny = fordulok.Sum(f => (double)f.T13p1 * f.Ny13p1);
-double atlagNyeremeny = osszNyeremeny / fordulok.Count;
+var telitalalatosFordulok = fordulok.Where(f => f.T13p1 > 0 || f.Ny13p1 > 0).ToList();
+long osszNyeremeny = telitalalatosFordulok.Sum(f => f.T13p1 * f.Ny13p1);
+double atlagNyeremeny = (double)osszNyeremeny / telitalalatosFordulok.Count;
 Console.WriteLine($"5. feladat: Átlag: {Math.Round(atlagNyeremeny)} Ft");
 
 var nyeremenyesFordulok = fordulok.Where(f => f.Ny13p1 > 0).ToList();
