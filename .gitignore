@@ -47,3 +47,6 @@ personal_script.sh
 secret.txt
 .idea/
 *.DotSettings.user
+
+# Local audit notes
+/AUDIT-UNFINISHED.md
