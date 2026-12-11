@@ -3,7 +3,7 @@
 require_once 'adatok.php';
 
 if ($argc > 2) {
-    echo "Túl sok paraméter!";
+    echo "Túl sok paraméter!\n";
     exit(4);
 }
 
@@ -16,7 +16,7 @@ if ($parameter === null) {
 } elseif ($parameter === 'fiuk') {
     for ($i = 1; $i < count($parok); $i += 2) {
         $nev = explode(" ", $parok[$i]);
-        echo $nev[1] . "\n";
+        echo "- " . $nev[0] . "\n";
     }
 } elseif ($parameter === 'lanyok') {
     $lanyok = [];
@@ -24,12 +24,12 @@ if ($parameter === null) {
         $nev = explode(" ", $parok[$i]);
         $lanyok[] = $nev[1];
     }
-    echo implode(", ", $lanyok);
+    echo implode(", ", $lanyok) . "\n";
 } elseif ($parameter === 'utolso') {
     echo $parok[count($parok) - 2] . " - " . $parok[count($parok) - 1] . "\n";
 } elseif ($parameter === 'letszam') {
     echo count($parok) / 2 . "\n";
 } else {
-    echo "Ismeretlen paraméter!";
+    echo "Ismeretlen paraméter!\n";
     exit(3);
 }

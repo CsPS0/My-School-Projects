@@ -1,10 +1,10 @@
 <?php
 
-namespace Acme;
+namespace Acme\Freighter;
 
 use Stringable;
 
-class Freighter implements Stringable
+class Aircraft implements Stringable
 {
     private string $manufacturer;
     private string $model;

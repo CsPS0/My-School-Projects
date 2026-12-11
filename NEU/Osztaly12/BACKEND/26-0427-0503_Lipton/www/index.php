@@ -10,7 +10,7 @@ $whoops->register();
 
 require_once __DIR__ . '/data.php';
 
-$page = $_GET['page'] ?? 'home';
+$page = !empty($_GET['page']) ? $_GET['page'] : 'home';
 $id = $_GET['id'] ?? null;
 
 $filteredTeas = $teas;
@@ -70,7 +70,7 @@ if ($page === 'tea') {
         $pageFile = __DIR__ . '/pages/404.php';
         http_response_code(404);
     }
-} elseif (!file_exists($pageFile)) {
+} elseif (!in_array($page, ['home', 'table', 'cards'], true) || !file_exists($pageFile)) {
     $page = '404';
     $pageFile = __DIR__ . '/pages/404.php';
     http_response_code(404);
@@ -80,6 +80,8 @@ $title = "Teák";
 if ($page === 'table' || $page === 'cards') {
     $count = count($filteredTeas);
     $title .= " ({$count} találat)";
+} elseif ($page === 'tea') {
+    $title = $teas[$id]->name;
 }
 
 ?>

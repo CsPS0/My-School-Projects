@@ -20,7 +20,7 @@ if (isset($argv[1])) {
     
     $hungarian_names = explode(';', $input_names_string);
 
-    $english_names = [];
+    $angolnevek = [];
 
     foreach ($hungarian_names as $name) {
 
@@ -29,13 +29,13 @@ if (isset($argv[1])) {
 
         if (array_key_exists($lowercase_name, $pp)) {
 
-            $english_names[] = $pp[$lowercase_name];
+            $angolnevek[] = $pp[$lowercase_name];
         }
     }
 
 
 
-    echo implode("\n", $english_names) . "\n";
+    echo implode("\n", $angolnevek) . "\n";
 
 } else {
     echo "Hiba a futtatás során!\n";

@@ -22,6 +22,7 @@ function dobogo($rajtszam) {
 }
 
 if ($argc > 2) {
+    echo "Túl sok paraméter!\n";
     exit(1);
 }
 
@@ -38,7 +39,11 @@ if ($parameter === null) {
     $dobogosHelyezesek = dobogo($parameter);
     if ($dobogosHelyezesek !== null) {
         echo $dobogosHelyezesek . "\n";
+    } else {
+        echo "Nincs ilyen rajtszámú versenyző!\n";
+        exit(2);
     }
 } else {
-    //ha nem megy, hát nem megy
+    echo "Ismeretlen paraméter!\n";
+    exit(3);
 }

@@ -1,15 +1,22 @@
 <h1 class="my-4 text-center text-4xl font-bold text-cyan-600"><?= $title ?></h1>
 
+<?php
+$fejlecek = [
+    "Gyártó" => "text-left",
+    "Megnevezés" => "text-left",
+    "Átmérő" => "text-center",
+    "Felbontás" => "text-center",
+    "Technológia" => "text-center",
+    "Ár" => "text-right",
+];
+?>
 <div class="overflow-x-auto rounded-xl border border-cyan-200 shadow-sm">
     <table class="min-w-full overflow-hidden rounded-xl">
         <thead class="bg-cyan-600 text-white">
             <tr>
-                <th class="px-4 py-3 text-sm font-semibold text-left">Gyártó</th>
-                <th class="px-4 py-3 text-sm font-semibold text-left">Megnevezés</th>
-                <th class="px-4 py-3 text-sm font-semibold text-center">Átmérő</th>
-                <th class="px-4 py-3 text-sm font-semibold text-center">Felbontás</th>
-                <th class="px-4 py-3 text-sm font-semibold text-center">Technológia</th>
-                <th class="px-4 py-3 text-sm font-semibold text-right">Ár</th>
+                <?php foreach ($fejlecek as $fejlec => $igazitas): ?>
+                    <th class="px-4 py-3 text-sm font-semibold <?= $igazitas ?>"><?= $fejlec ?></th>
+                <?php endforeach; ?>
             </tr>
         </thead>
         <tbody class="divide-y divide-cyan-100">

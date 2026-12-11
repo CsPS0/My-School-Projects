@@ -4,5 +4,4 @@ WORKDIR /app
 RUN apk update && apk add --no-cache bash
 COPY . .
 USER phpdocker
-ENTRYPOINT ["/bin/bash"]
-CMD ["php", "idezetek.php"]
+ENTRYPOINT ["php", "idezetek.php"]

@@ -12,5 +12,8 @@ tzdata \
 && docker-php-ext-install zip
 COPY --from=composer:2.8.9 /usr/bin/composer /usr/bin/composer
 COPY . .
+RUN composer dump-autoload -o \
+&& mkdir -p out \
+&& chown -R phpdocker:phpdocker /app
 USER phpdocker
 ENTRYPOINT [ "/bin/bash" ]

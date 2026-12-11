@@ -16,7 +16,7 @@ $extension = pathinfo($filename, PATHINFO_EXTENSION);
 
 
 if (!in_array($extension, ['txt', 'csv'])) {
-    echo "A kimeneti fájl kiterjesztése csak `txt` vagy `csv` lehet!" . PHP_EOL;
+    echo "A kimeneti fájl kiterjesztése csak txt vagy csv lehet!" . PHP_EOL;
     exit(2);
 }
 
@@ -45,10 +45,15 @@ for ($i = 0; $i < $count; $i++) {
 }
 
 
-$outputPath = __DIR__ . '/out/' . $filename;
+$outDir = __DIR__ . '/out';
+if (!is_dir($outDir)) {
+    mkdir($outDir, 0777, true);
+}
+
+$outputPath = $outDir . '/' . $filename;
 
 if ($extension === 'txt') {
-    
+
     $content = '';
     foreach ($diakok as $diak) {
         $content .= $diak->sorszam . PHP_EOL;
@@ -58,7 +63,7 @@ if ($extension === 'txt') {
     }
 
     file_put_contents($outputPath, $content);
-
+} else {
 
     $file = fopen($outputPath, 'w');
     if ($file) {
@@ -69,7 +74,7 @@ if ($extension === 'txt') {
                 $diak->teljes_nev,
                 $diak->email,
                 $diak->szuletett_iso
-            ], ';');
+            ], ';', '"', '\\');
         }
         fclose($file);
     }

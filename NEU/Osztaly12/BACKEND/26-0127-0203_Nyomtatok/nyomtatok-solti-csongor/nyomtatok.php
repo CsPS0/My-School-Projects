@@ -19,7 +19,7 @@ if ($argc < 2) {
 
 if ($argc > 3) {
     echo "Túl sok paraméter!\n";
-    exit(9);
+    exit(3);
 }
 
 $tipusArg = $argv[1];
@@ -59,6 +59,9 @@ if ($argc === 2) {
     $masodikArg = $argv[2];
     
     if ($masodikArg === 'fajlba') {
+        if (!is_dir('out')) {
+            mkdir('out', 0777, true);
+        }
         $filename = "out/{$tipusArg}.csv";
         $fp = fopen($filename, 'w');
         foreach ($nyomtatok as $nyomtato) {

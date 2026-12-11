@@ -56,7 +56,7 @@ class Jegy implements Stringable
         
         return sprintf(
             "%s %s Ft [%s terem %s sor %d. ülés] %s%s",
-            strtoupper($this->cim),
+            mb_strtoupper($this->cim),
             $formattedPrice,
             $this->terem,
             $this->sor,

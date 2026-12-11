@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 require_once 'vendor/autoload.php';
 
-use Acme\Airliner;
-use Acme\Freighter;
+use Acme\Airliner\Aircraft as Airliner;
+use Acme\Freighter\Aircraft as Freighter;
 use Faker\Factory;
 
 // Argument validation
@@ -75,6 +75,9 @@ if ($outputFormat === null) {
     }
 } else {
     // CSV Output
+    if (!is_dir('out')) {
+        mkdir('out', 0777, true);
+    }
     $filename = "out/{$type}.csv";
     $file = fopen($filename, 'w');
     
@@ -105,7 +108,7 @@ if ($outputFormat === null) {
             $data[] = $plane->distanceLimit;
         }
         
-        fputcsv($file, $data);
+        fputcsv($file, $data, ',', '"', '\\');
     }
     
     fclose($file);

@@ -2,8 +2,8 @@
 
 // 2. Készítse el az alábbi függvényeket:
 
-// felkerekites ($x): a paraméterül kapott $x számot felfelé kerekíti.
-function felkerekites(float $x): int {
+// felKerekites ($x): a paraméterül kapott $x számot felfelé kerekíti.
+function felKerekites(float $x): int {
     return (int)ceil($x);
 }
 
@@ -90,7 +90,7 @@ $result = 0;
 
 switch ($method) {
     case 'fel':
-        $result = felkerekites($number);
+        $result = felKerekites($number);
         break;
     case 'le':
         $result = leKerekites($number);

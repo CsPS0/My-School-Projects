@@ -34,6 +34,15 @@ class Jegy implements Stringable
     private string $tanar;
     private DateTime $beirva;
 
+    public function __construct(string $tipus, int $jegy, string $tantargy, string $tanar, DateTime $beirva)
+    {
+        $this->tipus = $tipus;
+        $this->jegy = $jegy;
+        $this->tantargy = $tantargy;
+        $this->tanar = $tanar;
+        $this->beirva = $beirva;
+    }
+
     public function __get(string $name): mixed
     {
         if ($name === 'osztalyzat') {
@@ -58,7 +67,7 @@ class Jegy implements Stringable
         return sprintf(
             "%d - %s (%s) %s %s",
             $this->jegy,
-            strtoupper($this->osztalyzat),
+            mb_strtoupper($this->osztalyzat),
             $this->tantargy,
             $this->tanar,
             $this->beirva->format('Y.m.d H:i')

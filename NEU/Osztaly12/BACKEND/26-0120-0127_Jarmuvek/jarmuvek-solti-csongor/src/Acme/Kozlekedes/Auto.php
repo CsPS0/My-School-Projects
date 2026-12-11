@@ -11,7 +11,7 @@ class Auto extends Gepjarmu implements Stringable
         $this->ajtok = $ajtok;
     }
 
-    public function getAjto(){
+    public function getAjtok(){
         return $this->ajtok;
     }
 

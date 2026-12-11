@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 require_once __DIR__ . '/src/Space/Exploration/Alien.php';
 
 use Space\Exploration\Alien;
@@ -13,7 +15,7 @@ $aliens = [
 
 foreach ($aliens as $alien) {
     if ($alien->isFriendly()) {
-        echo $alien->getSpecies() . ' (' . $alien->getPlanet() . ')' . PHP_EOL;
+        echo ' ' . $alien->getSpecies() . ' (' . $alien->getPlanet() . ')' . PHP_EOL;
     } else {
         echo '!' . $alien->getSpecies() . ' (' . $alien->getPlanet() . ')' . PHP_EOL;
     }

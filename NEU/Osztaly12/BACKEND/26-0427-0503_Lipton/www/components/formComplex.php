@@ -2,7 +2,7 @@
 use Acme\Product\Tea;
 ?>
 <form action="index.php" method="GET" class="mb-12 flex flex-col md:flex-row items-end justify-center space-y-4 md:space-y-0 md:space-x-4">
-    <input type="hidden" name="page" value="<?php echo $_GET['page'] ?? 'cards'; ?>">
+    <input type="hidden" name="page" value="<?php echo htmlspecialchars($_GET['page'] ?? 'cards'); ?>">
     
     <div class="flex flex-col">
         <label for="range" class="block text-gray-700 mb-1 text-sm">Típus</label>
@@ -22,9 +22,9 @@ use Acme\Product\Tea;
     </div>
     
     <div class="flex flex-col">
-        <label for="qty_max" class="block text-gray-700 mb-1 text-sm">Mennyiség (max)</label>
+        <label for="qty_max" class="block text-gray-700 mb-1 text-sm">Mennyiség (maximum)</label>
         <input type="number" name="qty_max" id="qty_max" value="<?php echo htmlspecialchars($_GET['qty_max'] ?? '1000'); ?>" class="p-2 border border-gray-300 rounded bg-white w-48">
     </div>
     
-    <button type="submit" class="btn-minta-green px-12 py-2 rounded transition duration-200">Submit</button>
+    <button type="submit" class="btn-minta-green px-12 py-2 rounded transition duration-200">Szűrés</button>
 </form>

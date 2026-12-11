@@ -1,16 +1,8 @@
 <?php
 
-require_once '../functions/fuggvenyek.php';
+require_once __DIR__ . '/../functions/fuggvenyek.php';
 
-// 1. Hozzon létre egy f2c nevű függvényt, ami a kapott fahrenheit fokot celsius fokká váltja át.
-function f2c(float $fahrenheit): float {
-    return round(($fahrenheit - 32) / 1.8, 2);
-}
-
-// 2. Hozzon létre egy c2f nevű függvényt, ami a kapott celsius fokot fahrenheit fokká váltja át.
-function c2f(float $celsius): float {
-    return round(($celsius * 1.8) + 32, 2);
-}
+// 1-2. Az f2c és c2f függvények a functions/fuggvenyek.php fájlban találhatók.
 
 // 3. Hozzon létre egy fájlt fokvalto.php néven. A fájlnak két bemeneti paramétere van, az átváltandó
 // fok és a a mértékegység. A mértékegység függvényében alkalmazza a fuggvenyek.php fájlban
@@ -24,7 +16,7 @@ if ($argc < 3) {
 }
 
 $temperature = (float)$argv[1];
-$unit = strtolower($argv[2]);
+$unit = mb_strtolower($argv[2]);
 
 $result = 0;
 $outputUnit = '';
@@ -32,13 +24,13 @@ $outputUnit = '';
 switch ($unit) {
     case 'c':
     case 'celsius':
-        $result = c2f($temperature);
+        $result = number_format(round(c2f($temperature), 2), 2, '.', '');
         $outputUnit = 'fahrenheit';
         echo "{$temperature} celsius = {$result} fahrenheit\n";
         break;
     case 'f':
     case 'fahrenheit':
-        $result = f2c($temperature);
+        $result = number_format(round(f2c($temperature), 2), 2, '.', '');
         $outputUnit = 'celsius';
         echo "{$temperature} fahrenheit = {$result} celsius\n";
         break;

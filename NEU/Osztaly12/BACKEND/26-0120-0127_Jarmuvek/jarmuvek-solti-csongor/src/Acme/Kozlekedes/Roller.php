@@ -4,19 +4,19 @@ use Stringable;
 class Roller extends Jarmu implements Stringable
 {
 
-    protected int $kerekSzam;
+    protected int $kerekekSzama;
 
-    public function __construct(string $gyarto, string $tipus, string $szin, int $kerekSzam){
+    public function __construct(string $gyarto, string $tipus, string $szin, int $kerekekSzama){
         parent::__construct($gyarto, $tipus, $szin);
-        $this->kerekSzam = $kerekSzam;
+        $this->kerekekSzama = $kerekekSzama;
     }
 
-    public function getKerekSzam(){
-        return $this->kerekSzam;
+    public function getKerekekSzama(){
+        return $this->kerekekSzama;
     }
 
     public function __tostring(){
-        return $this->kerekSzam . " kerékkel ellátott ". $this->gyarto ." által gyártott " 
+        return $this->kerekekSzama . " kerékkel ellátott ". $this->gyarto ." által gyártott " 
         . $this->szin . " " . $this->tipus. " roller.";
     }
     public function toArray(): array {
@@ -24,7 +24,7 @@ class Roller extends Jarmu implements Stringable
             'gyarto' => $this->getGyarto(),
             'tipus'  => $this->getTipus(),
             'szin'   => $this->getSzin(),
-            'kerekSzam'  => $this->getKerekSzam()
+            'kerekekSzama'  => $this->getKerekekSzama()
         ];
     }
 }

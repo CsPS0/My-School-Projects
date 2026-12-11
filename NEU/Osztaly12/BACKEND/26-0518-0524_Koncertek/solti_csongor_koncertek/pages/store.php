@@ -13,13 +13,13 @@ $price = $_POST['price'] ?? '';
 
 if (empty($name)) {
     $errors['name'] = 'A név kitöltése kötelező!';
-} elseif (strlen($name) > 255) {
+} elseif (mb_strlen($name) > 255) {
     $errors['name'] = 'A név nem lehet hosszabb 255 karakternél!';
 }
 
 if (empty($location)) {
     $errors['location'] = 'A helyszín kitöltése kötelező!';
-} elseif (strlen($location) > 255) {
+} elseif (mb_strlen($location) > 255) {
     $errors['location'] = 'A helyszín nem lehet hosszabb 255 karakternél!';
 }
 
@@ -39,7 +39,7 @@ if (empty($date)) {
     }
 }
 
-if ($price !== '' && (!is_numeric($price) || intval($price) < 0)) {
+if ($price !== '' && filter_var($price, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]) === false) {
     $errors['price'] = 'Az ár csak pozitív egész szám lehet!';
 }
 

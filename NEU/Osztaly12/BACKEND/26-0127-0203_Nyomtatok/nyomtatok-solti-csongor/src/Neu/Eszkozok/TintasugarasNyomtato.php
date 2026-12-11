@@ -14,14 +14,14 @@ class TintasugarasNyomtato extends Nyomtato
 
     public function __toString(): string
     {
-        $szinStr = $this->szines ? 'szines' : 'fekete-feher';
+        $szinStr = $this->szines ? 'színes' : 'fekete-fehér';
         $arStr = number_format($this->ar, 0, '', ' ');
-        return "{$this->gyarto} {$this->tipus} {$szinStr} tintasugaras nyomtato ({$this->patronokSzama} patron) {$arStr} Ft";
+        return "{$this->gyarto} {$this->tipus} {$szinStr} tintasugaras nyomtató ({$this->patronokSzama} patron) {$arStr} Ft";
     }
 
     public function toArray(): array
     {
-        $szinStr = $this->szines ? 'szines' : 'fekete-feher';
+        $szinStr = $this->szines ? 'színes' : 'fekete-fehér';
         return [
             $this->gyarto,
             $this->tipus,

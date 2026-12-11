@@ -1,10 +1,10 @@
 <?php
 
-namespace Acme;
+namespace Acme\Airliner;
 
 use Stringable;
 
-class Airliner implements Stringable
+class Aircraft implements Stringable
 {
     private string $manufacturer;
     private string $model;
@@ -36,7 +36,7 @@ class Airliner implements Stringable
 
     public function whichAisle(): string
     {
-        return $this->passengers > 250 ? "SZÉLESTÖRZS" : "KESKENYTÖRZS";
+        return $this->passengers > 250 ? "Szélestörzs" : "Keskenytörzs";
     }
 
     public function __get(string $name): mixed
@@ -62,13 +62,12 @@ class Airliner implements Stringable
     public function __toString(): string
     {
         // Format: [Airbus A350] 325 SZÉLESTÖRZS 9372.43km
-        // Using strtoupper for aisle just in case, though logic returns upper.
         return sprintf(
             "[%s %s] %d %s %.2fkm",
             $this->manufacturer,
             $this->model,
             $this->passengers,
-            strtoupper($this->whichAisle()),
+            mb_strtoupper($this->whichAisle()),
             $this->range
         );
     }

@@ -23,7 +23,7 @@ function napSorszama(string $napNev): int {
         "szombat" => 6,
         "vasárnap" => 7
     ];
-    return $napok[strtolower($napNev)] ?? 0;
+    return $napok[mb_strtolower($napNev)] ?? 0;
 }
 
 
@@ -63,7 +63,7 @@ function szignum(float $szam): int {
 
 function datumIdo(string $resz): string {
     date_default_timezone_set('Europe/Budapest');
-    switch (strtolower($resz)) {
+    switch (mb_strtolower($resz)) {
         case "év":
             return date("Y");
         case "hónap":
@@ -130,10 +130,21 @@ function parosOsszeg(array $tomb): int {
 
 function elsoNOsszeg(array $tomb, int $n): int {
     $sum = 0;
-    for ($i = 0; $i <= $n && $i < count($tomb); $i++) {
+    for ($i = 0; $i < $n && $i < count($tomb); $i++) {
         $sum += $tomb[$i];
     }
     return $sum;
+}
+
+
+// Fokváltó
+function f2c(float $fahrenheit): float {
+    return ($fahrenheit - 32) / 1.8;
+}
+
+
+function c2f(float $celsius): float {
+    return $celsius * 1.8 + 32;
 }
 
 ?>

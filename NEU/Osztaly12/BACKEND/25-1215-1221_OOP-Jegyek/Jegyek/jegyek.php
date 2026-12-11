@@ -81,12 +81,15 @@ if ($format === null) {
         echo $jegy . PHP_EOL;
     }
 } else {
+    if (!is_dir(__DIR__ . '/out')) {
+        mkdir(__DIR__ . '/out', 0777, true);
+    }
     $filename = __DIR__ . '/out/' . $type . '.' . $format;
     
     if ($format === 'csv') {
         $fp = fopen($filename, 'w');
         foreach ($jegyek as $jegy) {
-            fputcsv($fp, $jegy->toArray(false), ';');
+            fputcsv($fp, $jegy->toArray(false), ';', '"', '\\');
         }
         fclose($fp);
     } elseif ($format === 'json') {

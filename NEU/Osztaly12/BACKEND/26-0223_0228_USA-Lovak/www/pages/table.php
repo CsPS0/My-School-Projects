@@ -1,11 +1,11 @@
+<?php $fejlecek = ["Állam", "Fajta", "Leírás", "Év"]; ?>
 <div class="w-full overflow-x-auto">
     <table class="min-w-full border border-blue-200 overflow-hidden">
         <thead class="bg-blue-700 text-white">
             <tr>
-                <th class="px-4 py-3 text-left text-sm font-bold">Állam</th>
-                <th class="px-4 py-3 text-left text-sm font-bold">Fajta</th>
-                <th class="px-4 py-3 text-left text-sm font-bold">Leírás</th>
-                <th class="px-4 py-3 text-left text-sm font-bold">Év</th>
+                <?php foreach ($fejlecek as $fejlec): ?>
+                <th class="px-4 py-3 text-left text-sm font-bold"><?php echo $fejlec; ?></th>
+                <?php endforeach; ?>
             </tr>
         </thead>
         <tbody class="divide-y divide-blue-100 bg-white">

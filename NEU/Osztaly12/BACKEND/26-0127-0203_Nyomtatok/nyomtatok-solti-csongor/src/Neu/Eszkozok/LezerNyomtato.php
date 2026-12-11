@@ -14,14 +14,14 @@ class LezerNyomtato extends Nyomtato
 
     public function __toString(): string
     {
-        $szinStr = $this->szines ? 'szines' : 'fekete-feher';
+        $szinStr = $this->szines ? 'színes' : 'fekete-fehér';
         $arStr = number_format($this->ar, 0, '', ' ');
-        return "{$this->gyarto} {$this->tipus} {$szinStr} lezernyomtato ({$this->tonerekSzama} toner) {$arStr} Ft";
+        return "{$this->gyarto} {$this->tipus} {$szinStr} lézernyomtató ({$this->tonerekSzama} toner) {$arStr} Ft";
     }
 
     public function toArray(): array
     {
-        $szinStr = $this->szines ? 'szines' : 'fekete-feher';
+        $szinStr = $this->szines ? 'színes' : 'fekete-fehér';
         return [
             $this->gyarto,
             $this->tipus,
