@@ -554,3 +554,49 @@ footer {
     margin-bottom: 1rem;
     padding: 0.5rem;
 }
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.recipe-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.recipe-table caption {
+    caption-side: bottom;
+    padding-top: 10px;
+    font-style: italic;
+    color: var(--dark-gray);
+}
+
+.recipe-table th,
+.recipe-table td {
+    padding: 10px 15px;
+    border: 1px solid var(--light-gray);
+    text-align: left;
+}
+
+.recipe-table thead th {
+    background-color: var(--primary-green);
+    color: var(--white);
+}
+
+.recipe-table tbody tr:nth-child(even) {
+    background-color: var(--off-white);
+}
+
+.recipe-table tbody tr:hover {
+    background-color: var(--light-gray);
+}
+
+.recipe-table a {
+    color: var(--secondary-red);
+    font-weight: bold;
+}
+
+.recipe-table a:hover {
+    color: var(--darker-green);
+}

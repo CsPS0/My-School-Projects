@@ -25,7 +25,7 @@ main {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0.5rem;
-    background-color: rgba(135, 208, 225, 0.6); /* 2. feladat: 60%-os átlátszóság */
+    background-color: rgb(from var(--blue) r g b / 0.4); /* 2. feladat: 60%-ban átlátszó */
 }
 
 h1, h2 {
@@ -66,13 +66,16 @@ form {
     max-width: 18rem;
     margin-inline: auto;
     margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
 /* 9. feladat: Űrlap elemek elrendezése */
 form div {
     display: flex;
     flex-direction: column;
-    margin-bottom: 0.5rem;
+    gap: 0.5rem;
 }
 
 /* 10. feladat: Gomb formázása */
@@ -124,6 +127,7 @@ footer {
 
 .grid img {
     width: 90%;
+    display: block;
     margin: 0 auto;
     filter: grayscale(50%);
 }

@@ -60,7 +60,7 @@ function randomQuote() {
 
 // 12. feladat: displaySumOfTickets függvény
 function displaySumOfTickets(sum) {
-    document.getElementById('sum').textContent = `Az eladott jegyek száma: ${sum} db`;
+    document.getElementById('sum').textContent = `Összesen ${sum} jegy kelt el.`;
 }
 
 // 13. feladat: Jegyek összegének kiszámítása és megjelenítése
@@ -92,7 +92,7 @@ document.querySelector('form').addEventListener('submit', function(e) {
     quoteCardBody.innerHTML = '';
     
     const nameElement = document.createElement('h3');
-    nameElement.textContent = name;
+    nameElement.textContent = `${name} idézete:`;
     nameElement.style.textAlign = 'center';
     
     const quoteElement = document.createElement('p');

@@ -6,20 +6,31 @@ function sortArr(arr=[2, 5, 3, 7, 4]){
 // nézze meg mit ad vissza a meghívás: console.log(sortArr())
 //Innentől lefelé írjon
 
-//1.
+//1. számok bekérése, amíg számot ad meg a felhasználó (üres vagy nem szám bevitelnél vége)
 let szamokTomb = []
-let bekertSzamok
-do {
-    bekertSzamok = window.prompt("Adj meg egy számot!")
-    szamokTomb.push(bekertSzamok)
-} while (bekertSzamok === isNaN)
-//2.
-for (i = 0; i < szamokTomb.length; i++) {
-    //let szamokSzorzata = 
+let bekertSzam = parseFloat(window.prompt("Adj meg egy számot! (befejezéshez hagyd üresen)"))
+while (!isNaN(bekertSzam)) {
+    szamokTomb.push(bekertSzam)
+    bekertSzam = parseFloat(window.prompt("Adj meg egy számot! (befejezéshez hagyd üresen)"))
 }
-//3.
-console.log("A számok szorzata: ", szamokSzorzata)
-//4.
-let szamokMedian = sortArr(szamokTomb)
-let szamokMedianKerekites = Math.round(szamokMedian, 2)
-console.log("A számok mediánja: ", szamokMedianKerekites)
+
+if (szamokTomb.length === 0) {
+    console.log("Nem adtál meg számot!")
+}
+else {
+    //2.
+    let szamokSzorzata = 1
+    for (let i = 0; i < szamokTomb.length; i++) {
+        szamokSzorzata *= szamokTomb[i]
+    }
+    //3.
+    console.log("A számok szorzata: ", szamokSzorzata)
+    //4.
+    let rendezett = sortArr(szamokTomb)
+    let kozep = Math.floor(rendezett.length / 2)
+    let szamokMedian = rendezett.length % 2 === 1
+        ? rendezett[kozep]
+        : (rendezett[kozep - 1] + rendezett[kozep]) / 2
+    let szamokMedianKerekites = Math.round(szamokMedian * 100) / 100
+    console.log("A számok mediánja: ", szamokMedianKerekites)
+}

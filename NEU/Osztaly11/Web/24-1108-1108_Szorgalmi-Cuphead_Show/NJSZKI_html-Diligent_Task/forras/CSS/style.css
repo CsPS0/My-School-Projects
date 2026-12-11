@@ -61,7 +61,7 @@ li {
     margin: 0;
 	padding: 10px 0 10px 56px;
 	list-style: none;
-	background-image: url("/forras/kepek/mug.svg");
+	background-image: url("../kepek/mug.svg");
 	background-repeat: no-repeat;
 	background-position: left center;
 	background-size: 30px;
@@ -294,6 +294,30 @@ a:active {
     color: #f2f2f2;
 }
 
+.details-table thead th {
+    background-color: #04AA6D;
+    color: #fff;
+}
+
+.details-table tbody tr:nth-child(odd) {
+    background-color: #3b3b3b;
+}
+
+.details-table tbody tr:nth-child(even) {
+    background-color: #2a2a2a;
+}
+
+.details-table tbody th {
+    background-color: transparent;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-inline: 100px;
+    border-top: 3px solid yellow;
+}
+
 .faq-container {
     padding: 20px;
 }
@@ -315,6 +339,10 @@ a:active {
 
 @media screen and (max-width: 768px) {
     section {
+        margin-inline: 0;
+    }
+
+    footer {
         margin-inline: 0;
     }
 

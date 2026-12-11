@@ -44,6 +44,7 @@ function displayCard(day, store) {
     
     const cardImg = card.querySelector('img');
     cardImg.src = `src/images/${store}.jpg`;
+    cardImg.alt = store;
     
     const cardBody = document.getElementById('card-body');
     cardBody.innerHTML = '';

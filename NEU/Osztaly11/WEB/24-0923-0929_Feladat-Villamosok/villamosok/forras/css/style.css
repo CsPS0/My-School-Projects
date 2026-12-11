@@ -17,7 +17,7 @@ header {
 }
 
 header div {
-    background-image: url('./images/bg.jpg');
+    background-image: url('../images/bg.jpg');
     background-position: center;
     background-size: cover;
     filter: blur(5px);
@@ -30,7 +30,7 @@ header h1 {
     bottom: 5px;
     left: 10px;
     font-size: 3em;
-    font-family: Impact, Arial Narrow Bold, sans-serif;
+    font-family: Impact, 'Arial Narrow Bold', sans-serif;
     color: white;
     letter-spacing: 2.2px;
     text-shadow: 2px 2px 7px #171717;
@@ -43,19 +43,29 @@ main {
 }
 
 article {
-    margin: 15px 0;
+    margin: 15px;
     padding: 10px;
+}
+
+article:first-child {
+    margin-top: 0;
+}
+
+article:last-child {
+    margin-bottom: 0;
 }
 
 video {
     width: 100%;
     display: block;
+    margin: 0 auto;
 }
 
 h2 {
     text-decoration: underline;
     text-decoration-color: #f3c522;
-    margin: 10px 0;
+    text-decoration-thickness: 5px;
+    margin: 0.415em 0;
 }
 
 p {
@@ -67,9 +77,30 @@ p {
     text-align: center;
 }
 
-.abra img {
+img {
     width: 100%;
     height: auto;
+}
+
+#ics {
+    filter: grayscale(100%);
+}
+
+#kcsv {
+    filter: contrast(130%);
+}
+
+#tatra {
+    filter: invert(100%);
+}
+
+#tw6000 {
+    filter: brightness(120%);
+}
+
+figcaption {
+    font-size: 10px;
+    font-style: italic;
 }
 
 footer {
@@ -87,4 +118,24 @@ footer p {
 footer a {
     color: white;
     text-decoration: none;
+}
+
+@media screen and (min-width: 992px) {
+    #intro video {
+        width: 50%;
+    }
+
+    article:not(#intro) {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    article:not(#intro) > div:first-child {
+        flex: 4;
+    }
+
+    article:not(#intro) > div:last-child {
+        flex: 1;
+    }
 }

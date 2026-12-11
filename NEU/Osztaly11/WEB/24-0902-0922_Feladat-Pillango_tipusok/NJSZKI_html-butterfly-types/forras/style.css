@@ -1,12 +1,10 @@
 body {
-    background-image: url(../forras/images/butterfly_bg.jpg);
-    width: 500px;
+    background-image: url(images/butterfly_bg.jpg);
+    background-size: 500px;
 }
 
 ol {
     width: 300px;
-    position: absolute;
-    inset: 0px;
     margin-left: auto;
     margin-right: auto;
 }
@@ -35,7 +33,21 @@ ol > li * {
     font-variant-caps: initial;
 }
 
-ol span {
+ol > li > ul > li {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+ol > li > ul > li span {
+    font-weight: normal;
+    letter-spacing: normal;
+}
+
+ol > li > ul > li ul {
+    letter-spacing: normal;
+}
+
+ol > li > ul > li > span {
     font-style: italic;
     color: brown;
 }

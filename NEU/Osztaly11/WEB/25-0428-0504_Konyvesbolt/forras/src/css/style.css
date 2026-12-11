@@ -55,7 +55,7 @@ input, select {
     border: 1px solid #1a3528;
     padding: 0.3rem;
     border-radius: 0.3rem;
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: rgb(from black r g b / 0.8);
 }
 
 button, input[type="submit"] {

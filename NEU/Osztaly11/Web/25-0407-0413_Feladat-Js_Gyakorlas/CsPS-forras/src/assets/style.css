@@ -109,13 +109,14 @@ form button[type="submit"]:hover {
 }
 
 table tbody tr:nth-child(even) {
-    background-color: rgba(236, 0, 63, 0.1);
+    background-color: rgb(from var(--main-color) r g b / 0.1);
 }
 
-table th, table td {
+table tbody td:first-child,
+table tbody td:last-child {
     text-align: center;
 }
 
-table th {
+table tbody td:first-child {
     font-weight: bold;
 }

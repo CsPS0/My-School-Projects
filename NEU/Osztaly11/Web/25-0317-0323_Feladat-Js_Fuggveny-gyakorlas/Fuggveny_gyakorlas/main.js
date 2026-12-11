@@ -18,7 +18,7 @@ function createHeader(title, subtitle) {
 
 function createSection(title, description, bgColor = "bg-white") {
     const section = document.createElement("section")
-    section.classList.add(`${bgColor}`, "p-6", "rounded-lg", "shadow-md", "md-10")
+    section.classList.add(`${bgColor}`, "p-6", "rounded-lg", "shadow-md", "mb-10")
     const szcim = document.createElement("h2")
     szcim.textContent = title
     szcim.classList.add("text-2xl", "font-semibold", "text-indigo-800", "mb-3")
@@ -38,12 +38,30 @@ function createButton(text, onClick, color = "indigo") {
 }
 
 const kepek = [
-    {id: 1, image: "./img/kep1.png"},
-    {id: 2, image: "./img/kep2.webp"},
-    {id: 3, image: "./img/kep3.webp"}
+    {id: 1, image: "./img/elet_app.webp", caption: "Élet app"},
+    {id: 2, image: "./img/ui_shop.webp", caption: "UI shop"},
+    {id: 3, image: "./img/weboldal.png", caption: "Weboldal"}
 ];
 
-function createGalleryItem (imageSrc, caption) {
+const createCard = function(title, content, buttonText, buttonAction) {
+    const card = document.createElement("div");
+    card.className = "bg-white rounded-lg shadow-md p-6 mb-6";
+    const h3 = document.createElement("h3");
+    h3.textContent = title;
+    h3.className = "text-xl font-semibold text-gray-800 mb-3";
+    const contentDiv = document.createElement("div");
+    contentDiv.className = "text-gray-700 mb-4";
+    if (typeof content === "string") {
+        contentDiv.textContent = content;
+    } else {
+        contentDiv.appendChild(content);
+    }
+    const button = createButton(buttonText, buttonAction);
+    card.append(h3, contentDiv, button);
+    return card;
+};
+
+const createGalleryItem = function(imageSrc, caption) {
     const galeria = document.createElement("div")
     galeria.classList.add("overflow-hidden", "rounded-lg", "shadow-md")
     const kepDiv = document.createElement("div")
@@ -59,38 +77,78 @@ function createGalleryItem (imageSrc, caption) {
     return galeria;
 };
 
-function createBox(width, height, color) {
-    const box = document.createElement("div");
-    box.style.width = `${width}px`;
-    box.style.height = `${height}px`;
-    box.style.backgroundColor = color;
-    box.classList.add("rounded", "m-2", "shadow-md", "transition", "duration-300", "hover:scale-105");
-    return box;
-}
-
-const createCard = function(title, content) {
-    const card = document.createElement("div");
-    card.className = "bg-white rounded-lg shadow-md p-4 mb-4";
-    const h2 = document.createElement("h2");
-    h2.className = "text-lg font-semibold mb-2";
-    h2.textContent = title;
-    const p = document.createElement("p");
-    p.className = "text-gray-600";
-    p.textContent = content;
-    card.append(h2, p);
-    return card;
-};
-
 let createList = function(items, ordered = false) {
     const list = ordered ? document.createElement("ol") : document.createElement("ul");
     list.classList.add(ordered ? "list-decimal" : "list-disc", "ml-6");
     items.forEach(item => {
         const li = document.createElement("li");
         li.textContent = item;
+        li.className = "mb-2 text-gray-700";
         list.appendChild(li);
     });
     return list;
 };
+
+const navigation = (function() {
+    const nav = document.createElement("nav");
+    nav.className = "bg-indigo-800 text-white py-3 px-6 rounded-lg mb-8";
+    const menuItems = ["Kezdőlap", "Szolgáltatások", "Galéria", "Kapcsolat"];
+    const ul = document.createElement("ul");
+    ul.className = "flex space-x-6 justify-center";
+    menuItems.forEach(item => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.textContent = item;
+        a.href = "#" + item.toLowerCase();
+        a.className = "hover:text-indigo-200 transition duration-200";
+        li.appendChild(a);
+        ul.appendChild(li);
+    });
+    nav.appendChild(ul);
+    return nav;
+})();
+
+const quoteGenerator = (function() {
+    const quotes = [
+        {text: "Az élet olyan, mint a biciklizés. Hogy egyensúlyban maradj, mozgásban kell maradnod.", author: "Albert Einstein"},
+        {text: "A siker nem végleges, a kudarc nem végzetes: a folytatás bátorsága az, ami számít.", author: "Winston Churchill"},
+        {text: "A legnagyobb kockázat az, ha nem vállalunk kockázatot.", author: "Mark Zuckerberg"}
+    ];
+    const container = document.createElement("div");
+    container.className = "bg-gray-100 p-5 rounded-lg italic mb-6";
+    const quoteText = document.createElement("p");
+    quoteText.className = "text-lg text-gray-800 mb-2";
+    const quoteAuthor = document.createElement("p");
+    quoteAuthor.className = "text-gray-600 text-right";
+    let currentIndex = 0;
+    function updateQuote() {
+        const quote = quotes[currentIndex];
+        quoteText.textContent = "„" + quote.text + "”";
+        quoteAuthor.textContent = "-- " + quote.author;
+        currentIndex++;
+        if (currentIndex >= quotes.length) {
+            currentIndex = 0;
+        }
+    }
+    const button = createButton("Következő idézet", updateQuote, "blue");
+    updateQuote();
+    container.append(quoteText, quoteAuthor, button);
+    return container;
+})();
+
+const counter = (function() {
+    let count = 0;
+    const container = document.createElement("div");
+    container.className = "flex items-center justify-center space-x-4 bg-gray-50 p-4 rounded-lg";
+    const display = document.createElement("span");
+    display.textContent = count;
+    display.className = "text-3xl font-bold text-indigo-700";
+    const minus = createButton("-", () => { count--; display.textContent = count; }, "red");
+    const reset = createButton("Reset", () => { count = 0; display.textContent = count; }, "gray");
+    const plus = createButton("+", () => { count++; display.textContent = count; }, "green");
+    container.append(minus, display, plus, reset);
+    return container;
+})();
 
 const createColorCard = (color, name) => {
     const card = document.createElement("div");
@@ -165,30 +223,55 @@ const createStatBar = (label, percentage) => {
     return container;
 };
 
-(function() {
-    document.addEventListener("DOMContentLoaded", () => {
-        const main = document.querySelector("main");
-        main.classList.add("p-6", "space-y-6");
+document.addEventListener("DOMContentLoaded", () => {
+    app.appendChild(createHeader("JavaScript Függvény Típusok", "A különböző típusú függvények bemutatása"));
+    app.appendChild(navigation);
 
-        main.appendChild(createCard("Welcome!", "Ez egy kártya példa function expression-nel."));
-        main.appendChild(createCard("Hello CsPS!", "Ez a projekt gyönyörű!"));
+    const foSzekcio = createSection("Bemutatkozás", "Üdvözöljük az oldalunkon! Ezen az oldalon különböző JavaScript függvény típusokkal ismerkedhet meg.", "bg-indigo-50");
+    foSzekcio.appendChild(quoteGenerator);
+    foSzekcio.appendChild(createCard("Hello CsPS!", "Ez a kártya function expression-nel készült.", "Kattints rám!", () => alert("Szép munka!")));
+    foSzekcio.appendChild(counter);
+    app.appendChild(foSzekcio);
 
-        const fruits = ["Alma", "Banán", "Cseresznye"];
-        main.appendChild(createList(fruits));
+    const szolgaltatasok = createSection("Szolgáltatások", "Amit kínálunk:");
+    szolgaltatasok.appendChild(createList(["Weboldal készítés", "UI tervezés", "Mobil alkalmazás fejlesztés", "Tanácsadás"]));
+    app.appendChild(szolgaltatasok);
 
-        main.appendChild(createBox(100, 100, "teal"));
-        main.appendChild(createBox(150, 80, "orange"));
+    const statisztikak = createSection("Statisztikák", "Tudásszintjeink:");
+    statisztikak.appendChild(createStatBar("JavaScript", 90));
+    statisztikak.appendChild(createStatBar("Tailwind CSS", 75));
+    statisztikak.appendChild(createStatBar("HTML", 95));
+    app.appendChild(statisztikak);
 
-        const button = createButton("Kattints rám!", () => alert("Szép munka!"));
-        main.appendChild(button);
+    const idojaras = createSection("Időjárás", "A heti előrejelzés:");
+    const idojarasKontener = document.createElement("div");
+    idojarasKontener.className = "grid grid-cols-2 sm:grid-cols-5 gap-4";
+    idojarasKontener.append(
+        createWeatherIcon("sun", "Napos idő"),
+        createWeatherIcon("cloud", "Felhős idő"),
+        createWeatherIcon("rain", "Esős idő"),
+        createWeatherIcon("snow", "Havazás"),
+        createWeatherIcon("rainbow", "Szivárvány")
+    );
+    idojaras.appendChild(idojarasKontener);
+    app.appendChild(idojaras);
 
-        main.appendChild(createColorCard("bg-red-500", "Veszély"));
-        main.appendChild(createColorCard("bg-green-600", "Biztonság"));
+    const szinesKartyak = createSection("Színes kártyák", "Vidd az egeret egy kártya fölé!");
+    szinesKartyak.appendChild(createColorCard("bg-red-500", "Veszély"));
+    szinesKartyak.appendChild(createColorCard("bg-green-600", "Biztonság"));
+    szinesKartyak.appendChild(createColorCard("bg-blue-500", "Információ"));
+    szinesKartyak.appendChild(createColorCard("bg-yellow-500", "Figyelmeztetés"));
+    app.appendChild(szinesKartyak);
 
-        main.appendChild(createWeatherIcon("sun", "Napos idő"));
-        main.appendChild(createWeatherIcon("rain", "Esős idő"));
+    const galeriaSzekcio = createSection("Galéria", "Néhány munkánk:");
+    const galeriaKontener = document.createElement("div");
+    galeriaKontener.className = "grid grid-cols-1 sm:grid-cols-3 gap-4";
+    kepek.forEach(kep => galeriaKontener.appendChild(createGalleryItem(kep.image, kep.caption)));
+    galeriaSzekcio.appendChild(galeriaKontener);
+    app.appendChild(galeriaSzekcio);
 
-        main.appendChild(createStatBar("JavaScript", 90));
-        main.appendChild(createStatBar("Tailwind CSS", 75));
-    });
-})();
+    const footer = document.createElement("footer");
+    footer.className = "text-center text-gray-500 py-6";
+    footer.textContent = "© 2025 CsPS - JavaScript függvény gyakorlás";
+    app.appendChild(footer);
+});
