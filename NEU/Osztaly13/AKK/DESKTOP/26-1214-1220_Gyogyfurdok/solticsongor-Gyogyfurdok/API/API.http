@@ -1,0 +1,24 @@
+@API_HostAddress = http://localhost:5081
+
+GET {{API_HostAddress}}/api/furdo
+Accept: application/json
+
+###
+
+GET {{API_HostAddress}}/api/furdo/2
+Accept: application/json
+
+###
+
+POST {{API_HostAddress}}/api/furdo
+Content-Type: application/json
+
+{
+  "id": 139,
+  "nev": "Mohács és Kistérsége Tanuszoda és Termálfürdő",
+  "telepules": "Mohács",
+  "irsz": 7700,
+  "megye": "Baranya"
+}
+
+###
