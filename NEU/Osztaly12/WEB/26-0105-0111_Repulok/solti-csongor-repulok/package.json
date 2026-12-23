@@ -10,7 +10,7 @@
   "author": "Solti Csongor",
   "license": "ISC",
   "dependencies": {
-    "@faker-js/faker": "^9.0.0",
+    "@faker-js/faker": "^10.5.0",
     "chalk": "^5.3.0",
     "cli-table3": "^0.6.3"
   }
